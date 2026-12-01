@@ -1,11 +1,11 @@
 ===============================================================================
 PROJECT EXPORT
-Generated (UTC): 2026-11-05 23:32:25
+Generated (UTC): 2026-12-01 23:31:58
 Project Path:    /home/kushal/src/dotnet/tsp
-Git Commit:      162198a2012247b2c72b78c9ddef94ced041deb5
+Git Commit:      679c7def7688819606b59f74cf10d80d100a0be4
 Git Branch:      master
-Git Dirty:       no
-.NET SDK:        10.0.113
+Git Dirty:       yes (uncommitted changes are included below)
+.NET SDK:        10.0.115
 Files Exported:  92
 ===============================================================================
 
@@ -5021,9 +5021,9 @@ MODIFIED: 2026-11-04 13:49:30 (UTC)
 
 
 ===============================================================================
-EXPORT COMPLETED (UTC): 2026-11-05 23:32:26
+EXPORT COMPLETED (UTC): 2026-12-01 23:31:59
 Total Files Exported:   92
 Total Source Size:      0.13 MB (132266 bytes)
 Output File:            /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
 ===============================================================================
-DUMP SHA256 (of all lines above this one): 6a19dffedc15e1d6882ac52af1f5ee2d006fb52d2bca4f979a856084115bfd43
+DUMP SHA256 (of all lines above this one): ff812d74dc1c7309a90c5ed82a5e19c336d17072ece701412d0cad9f9fe6c6d5
