@@ -1,8 +1,8 @@
 ===============================================================================
 PROJECT EXPORT
-Generated (UTC): 2026-12-01 23:35:44
+Generated (UTC): 2026-12-01 23:39:04
 Project Path:    /home/kushal/src/dotnet/tsp
-Git Commit:      90be0b9e1886d078d0c356f240093dbd9b516c6c
+Git Commit:      e7b212561fb210cf937ea195c6e34159a39f232d
 Git Branch:      master
 Git Dirty:       yes (uncommitted changes are included below)
 .NET SDK:        10.0.115
@@ -515,10 +515,10 @@ MODIFIED: 2026-11-04 13:49:34 (UTC)
 
 ================================================================================
 FILE:     Directory.Packages.props
-SIZE:     0.69 KB (709 bytes)
+SIZE:     0.69 KB (708 bytes)
 LINES:    16
-SHA256:   cb4f91013b7fecd63e36be553a88dc55f7ab9e0624b6e46f15f597cda2bfe8bf
-MODIFIED: 2026-11-04 13:49:47 (UTC)
+SHA256:   78055dc21a8a4a38b26dc39c5fa35396103e6211837fbebb10904244019e1a57
+MODIFIED: 2026-12-01 23:38:09 (UTC)
 ================================================================================
 
 <Project>
@@ -527,14 +527,14 @@ MODIFIED: 2026-11-04 13:49:47 (UTC)
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="System.CommandLine" Version="2.0.14" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.0" />
   </ItemGroup>
   <ItemGroup>
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="Reqnroll.xunit.v3" Version="3.3.4" />
-    <PackageVersion Include="xunit.v3" Version="4.0.2" />
-    <PackageVersion Include="xunit.v3.assert" Version="4.0.2" />
-    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.v3.assert" Version="4.0.3" />
+    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.3" />
   </ItemGroup>
 </Project>
 
@@ -5021,9 +5021,9 @@ MODIFIED: 2026-11-04 13:49:30 (UTC)
 
 
 ===============================================================================
-EXPORT COMPLETED (UTC): 2026-12-01 23:35:45
+EXPORT COMPLETED (UTC): 2026-12-01 23:39:06
 Total Files Exported:   92
-Total Source Size:      0.13 MB (132266 bytes)
+Total Source Size:      0.13 MB (132265 bytes)
 Output File:            /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
 ===============================================================================
-DUMP SHA256 (of all lines above this one): c9bcbd650d1c2238f20d2ae942faec8f047fd389a84df89f8cc2b079371d5dfa
+DUMP SHA256 (of all lines above this one): 42c1acbb74d90e8cc411df1ffc1a4ca00c6ecdf333bb3d3727057a45e1278972
