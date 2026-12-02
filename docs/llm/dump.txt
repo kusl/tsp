@@ -1,11 +1,11 @@
 ===============================================================================
 PROJECT EXPORT
-Generated (UTC): 2026-12-02 11:11:20
+Generated (UTC): 2026-12-02 14:36:34
 Project Path:    /home/kushal/src/dotnet/tsp
-Git Commit:      2d5f81d3481a36094294f43b8f41255c8438610d
+Git Commit:      22d39baec69330c8ac915ffdd3e9277be07d53ec
 Git Branch:      master
 Git Dirty:       yes (uncommitted changes are included below)
-.NET SDK:        10.0.115
+.NET SDK:        11.0.100
 Files Exported:  92
 ===============================================================================
 
@@ -247,10 +247,10 @@ updates:
 
 ================================================================================
 FILE:     .github/workflows/ci.yml
-SIZE:     0.89 KB (912 bytes)
-LINES:    44
-SHA256:   4f6f8e3f2a0788d78da0559ef6e81e846d76f878d2bc3efcdb8302c53df40c3c
-MODIFIED: 2026-11-05 23:20:44 (UTC)
+SIZE:     0.94 KB (962 bytes)
+LINES:    47
+SHA256:   16b4421e5344063bcb75c9385c47b224191a174d8eba4adf3e76ba80a7b96561
+MODIFIED: 2026-12-02 13:57:47 (UTC)
 ================================================================================
 
 name: CI
@@ -268,6 +268,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  DOTNET_VERSION: 11.0.x
+
 jobs:
   verify:
     name: Build, test and publish
@@ -279,7 +282,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: ${{ env.DOTNET_VERSION }}
       - run: bash scripts/ci.sh --skip-container --skip-export
       - uses: actions/upload-artifact@v7
         if: always()
@@ -301,10 +304,10 @@ jobs:
 
 ================================================================================
 FILE:     .github/workflows/release.yml
-SIZE:     2.25 KB (2309 bytes)
-LINES:    91
-SHA256:   927ed7b1baa5caa2244f9e8d65eaefbb6a88506fc91832e0c589899f85777273
-MODIFIED: 2026-11-05 23:20:48 (UTC)
+SIZE:     2.32 KB (2378 bytes)
+LINES:    94
+SHA256:   5ba6cbc4fdbc8965ff71abb1004313a507531c204b81e835548665b6e9f3b69a
+MODIFIED: 2026-12-02 13:57:54 (UTC)
 ================================================================================
 
 name: Release
@@ -321,6 +324,9 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+env:
+  DOTNET_VERSION: 11.0.x
+
 jobs:
   verify:
     name: Build and test
@@ -332,7 +338,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: ${{ env.DOTNET_VERSION }}
       - run: bash scripts/ci.sh --skip-publish --skip-container --skip-export
 
   publish:
@@ -360,7 +366,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: ${{ env.DOTNET_VERSION }}
       - run: bash scripts/publish.sh ${{ matrix.rid }}
         shell: bash
       - uses: actions/upload-artifact@v7
@@ -438,20 +444,18 @@ source-path=SCRIPTDIR
 
 ================================================================================
 FILE:     Containerfile
-SIZE:     1.31 KB (1341 bytes)
-LINES:    31
-SHA256:   6c23f2dcee906d3575f397f8e3ea032d99131b1fe69581ff8e8cf15c2ff80307
-MODIFIED: 2026-11-04 14:56:45 (UTC)
+SIZE:     1.25 KB (1278 bytes)
+LINES:    29
+SHA256:   9b4d610de66b32783c502cc12b51c9873b2ca8a8f5e4c1e140cadf66c712f62e
+MODIFIED: 2026-12-02 13:57:44 (UTC)
 ================================================================================
 
-ARG DOTNET_VERSION=10.0
+ARG DOTNET_VERSION=11.0
+ARG UBUNTU_CODENAME=resolute
 
-FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION} AS build
+FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-${UBUNTU_CODENAME}-aot AS build
 ARG TARGETARCH
-ARG VERSION=2.0.0
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends clang zlib1g-dev \
-    && rm -rf /var/lib/apt/lists/*
+ARG VERSION=3.0.0
 WORKDIR /source
 COPY global.json .editorconfig Directory.Build.props Directory.Packages.props ./
 COPY src/TravelingSalesman.Core/TravelingSalesman.Core.csproj src/TravelingSalesman.Core/
@@ -467,7 +471,7 @@ RUN dotnet publish src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj \
         --output /app \
         -p:Version="${VERSION}"
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:${DOTNET_VERSION}-noble-chiseled AS final
+FROM mcr.microsoft.com/dotnet/runtime-deps:${DOTNET_VERSION}-${UBUNTU_CODENAME}-chiseled AS final
 LABEL org.opencontainers.image.title="tsp" \
       org.opencontainers.image.description="Traveling Salesman Problem solver" \
       org.opencontainers.image.source="https://github.com/kusl/tsp"
@@ -481,13 +485,13 @@ ENTRYPOINT ["/app/tsp"]
 FILE:     Directory.Build.props
 SIZE:     1.10 KB (1123 bytes)
 LINES:    26
-SHA256:   7e2673fad728052767e251575907f777f43dba92cb3ccf210726d34899022558
-MODIFIED: 2026-11-04 13:49:34 (UTC)
+SHA256:   d90c17caefac439eb04d5a79a6a91ab4a5121825a855493107e93787682c2a81
+MODIFIED: 2026-12-02 13:57:37 (UTC)
 ================================================================================
 
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -501,7 +505,7 @@ MODIFIED: 2026-11-04 13:49:34 (UTC)
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>2.0.0</Version>
+    <Version>3.0.0</Version>
     <Authors>Kushal Hada</Authors>
     <Product>TSP Solver</Product>
     <Description>Traveling Salesman Problem solver with classic heuristics and metaheuristics.</Description>
@@ -541,10 +545,10 @@ MODIFIED: 2026-12-01 23:38:09 (UTC)
 
 ================================================================================
 FILE:     README.md
-SIZE:     6.51 KB (6670 bytes)
-LINES:    129
-SHA256:   ffa9eb0c0bde88d3ae66cc45a850f239e5c6ce5afefe9f0642a9c2d4702c8239
-MODIFIED: 2026-11-04 14:59:59 (UTC)
+SIZE:     6.75 KB (6915 bytes)
+LINES:    131
+SHA256:   714da9b07b7853ed00f1cf50996d18cd96b8610162b4fdfc38d8e89834d8e713
+MODIFIED: 2026-12-02 13:58:43 (UTC)
 ================================================================================
 
 # tsp
@@ -553,7 +557,7 @@ MODIFIED: 2026-11-04 14:59:59 (UTC)
 [![Release](https://github.com/kusl/tsp/actions/workflows/release.yml/badge.svg)](https://github.com/kusl/tsp/actions/workflows/release.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE.txt)
 
-A Traveling Salesman Problem solver for the command line, written in C# 14 on .NET 10 and shipped as a single Native AOT binary.
+A Traveling Salesman Problem solver for the command line, written in C# 15 on .NET 11 and shipped as a single Native AOT binary.
 
 It generates a problem (random, circle or grid layouts), solves it with one of four algorithms and prints the route, or benchmarks every algorithm against the same problem.
 
@@ -574,6 +578,8 @@ Or run it in a container with Podman:
 podman build --file Containerfile --tag localhost/tsp .
 podman run --rm localhost/tsp solve --cities 20 --algorithm genetic --plot
 ```
+
+The image is built on `mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot` and runs on `mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled` (Ubuntu 26.04, no shell, non-root).
 
 ## Usage
 
@@ -626,7 +632,7 @@ Every solver starts from city 0, honours cancellation (Ctrl+C exits with code 13
 
 ## Development
 
-Requirements: the .NET 10 SDK (`sudo dnf install dotnet-sdk-10.0` on Fedora). Optional: `clang zlib-ng-compat-devel` for Native AOT, `podman` for the container image, `ShellCheck` for script linting.
+Requirements: the .NET 11 SDK (`sudo dnf install dotnet-sdk-11.0` on Fedora). Optional: `clang zlib-ng-compat-devel` for Native AOT, `podman` for the container image, `ShellCheck` for script linting.
 
 Everything runs through bash scripts in `scripts/`, which need no execute bit. One command runs the whole pipeline locally:
 
@@ -639,7 +645,7 @@ time bash scripts/ci.sh
 | `ci.sh` | Lint, build, test, smoke test, run, publish, container and export, in that order. Accepts `--clean`, `--skip-publish`, `--skip-container`, `--skip-export` |
 | `lint.sh` | `bash -n` and ShellCheck over every script |
 | `build.sh` | Restore and build the solution in Release |
-| `test.sh` | Run every test project on Microsoft Testing Platform with Cobertura coverage into `artifacts/test-results` |
+| `test.sh` | Run every test project on Microsoft Testing Platform with Cobertura coverage into `artifacts/test-results`, under a run-wide timeout (`TSP_TEST_TIMEOUT`, default `10m`) |
 | `smoke.sh` | Exercise the CLI end to end; pass a command (a binary or `podman run --rm image`) to smoke test something else |
 | `run.sh` | Run the CLI; defaults to `benchmark --cities 25 --pattern random --seed 42` |
 | `publish.sh [rid]` | Native AOT publish to `artifacts/release/tsp-<rid>` and smoke test it when it runs on this machine |
@@ -668,8 +674,8 @@ Design notes:
 - Solvers work on index permutations over a precomputed `DistanceMatrix`, report progress through `IProgress<SolverProgress>` and keep no state between calls.
 - `Tour` and `TspProblem` validate their input and are immutable.
 - Time is measured through `TimeProvider`, so benchmarks are testable.
-- Options are validated records (C# 14 `field` accessors). Formatting uses C# 14 extension members.
-- The build uses `tsp.slnx`, central package management, `UseArtifactsOutput`, `TreatWarningsAsErrors` and the latest analyzers. `global.json` pins the .NET 10 SDK band and opts `dotnet test` into Microsoft Testing Platform.
+- Options are validated records using `field` accessors. Formatting uses extension members.
+- The build uses `tsp.slnx`, central package management, `UseArtifactsOutput`, `TreatWarningsAsErrors` and the latest .NET 11 analyzers. `global.json` pins the .NET 11 SDK band and opts `dotnet test` into Microsoft Testing Platform.
 
 ## License
 
@@ -680,10 +686,10 @@ This project includes code written with the help of large language models, inclu
 
 ================================================================================
 FILE:     docs/index.html
-SIZE:     4.75 KB (4860 bytes)
+SIZE:     4.77 KB (4881 bytes)
 LINES:    90
-SHA256:   6a5c358ce7ebaf753f5a1fc532a7272f6c91464a82ec1896d971053e7c8826b4
-MODIFIED: 2026-11-04 14:03:45 (UTC)
+SHA256:   83f97745467b1d02bcd9234e0278698544427e7001e6b33462d1e31be7d4ddc3
+MODIFIED: 2026-12-02 13:58:58 (UTC)
 ================================================================================
 
 <!DOCTYPE html>
@@ -692,7 +698,7 @@ MODIFIED: 2026-11-04 14:03:45 (UTC)
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tsp — Traveling Salesman Problem solver</title>
-  <meta name="description" content="A .NET 10 Native AOT command line solver for the Traveling Salesman Problem with four algorithms and a benchmark mode.">
+  <meta name="description" content="A .NET 11 Native AOT command line solver for the Traveling Salesman Problem with four algorithms and a benchmark mode.">
   <style>
     :root {
       --bg: #ffffff;
@@ -737,7 +743,7 @@ MODIFIED: 2026-11-04 14:03:45 (UTC)
 <body>
 <main>
   <h1>tsp</h1>
-  <p class="lead">A Traveling Salesman Problem solver for the command line, written in C# 14 on .NET 10 and shipped as a single Native AOT binary.</p>
+  <p class="lead">A Traveling Salesman Problem solver for the command line, written in C# 15 on .NET 11 and shipped as a single Native AOT binary.</p>
 
   <h2>The problem</h2>
   <p>Given a set of cities and the distance between every pair, the Traveling Salesman Problem asks for the shortest round trip that visits each city exactly once and returns to the start. It is NP-hard: the number of distinct tours of <em>n</em> cities is (<em>n</em> − 1)!/2, so exact search stops being practical after a few dozen cities. Logistics, circuit board drilling, genome assembly and telescope scheduling all reduce to it, which is why fast heuristics matter.</p>
@@ -768,7 +774,7 @@ podman run --rm localhost/tsp benchmark --cities 40 --seed 42</code></pre>
   <pre><code>git clone https://github.com/kusl/tsp.git
 cd tsp
 time bash scripts/ci.sh</code></pre>
-  <p>The pipeline lints the scripts, builds the solution, runs the xUnit v3 and Reqnroll tests on Microsoft Testing Platform, smoke tests the CLI, publishes a Native AOT binary, builds the container image and exports the source to <code>docs/llm/dump.txt</code>.</p>
+  <p>The pipeline lints the scripts, builds the solution with the .NET 11 SDK, runs the xUnit v3 and Reqnroll tests on Microsoft Testing Platform, smoke tests the CLI, publishes a Native AOT binary, builds the container image and exports the source to <code>docs/llm/dump.txt</code>.</p>
 
   <footer>
     <a href="https://github.com/kusl/tsp">github.com/kusl/tsp</a> · Licensed under the GNU AGPL v3
@@ -782,13 +788,13 @@ time bash scripts/ci.sh</code></pre>
 FILE:     global.json
 SIZE:     0.17 KB (171 bytes)
 LINES:    10
-SHA256:   15fc2962d00bbb3febae9ddb01301f0723ebb743e1cfcd57af3d1fdd3fb640bb
-MODIFIED: 2026-11-05 23:20:40 (UTC)
+SHA256:   1e867200042ac9af56df44daf3c59b3e3fe6df9061ad988f3c09b3b6ca7eef92
+MODIFIED: 2026-12-02 13:57:33 (UTC)
 ================================================================================
 
 {
   "sdk": {
-    "version": "10.0.100",
+    "version": "11.0.100",
     "rollForward": "latestFeature",
     "allowPrerelease": false
   },
@@ -800,16 +806,16 @@ MODIFIED: 2026-11-05 23:20:40 (UTC)
 
 ================================================================================
 FILE:     scripts/build.sh
-SIZE:     0.39 KB (398 bytes)
+SIZE:     0.36 KB (364 bytes)
 LINES:    15
-SHA256:   dcba8a71d3404588a213a604c11c7aad9e0a568b147fad83732fd6b7ea2ffbc4
-MODIFIED: 2026-11-04 14:00:22 (UTC)
+SHA256:   94854f33633735c215cbf91374a9c7925cd16c662a3320b3c696fa3f3411909f
+MODIFIED: 2026-12-02 13:58:09 (UTC)
 ================================================================================
 
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-require_command dotnet "install the .NET 10 SDK"
+require_dotnet
 
 version="$(tsp_version)"
 log_step "Restoring $TSP_SOLUTION"
@@ -1306,10 +1312,10 @@ fi
 
 ================================================================================
 FILE:     scripts/lib.sh
-SIZE:     2.62 KB (2686 bytes)
-LINES:    82
-SHA256:   d240ac916c0ff1af5a1bfdf1ea9f3c8e947dfa623dc926835c607f18670bc828
-MODIFIED: 2026-11-04 14:02:05 (UTC)
+SIZE:     3.04 KB (3109 bytes)
+LINES:    91
+SHA256:   ad44464d4d2ffb3e6a113a1e47950cbf04c3c8e806334f75481552aa3f9228ac
+MODIFIED: 2026-12-02 13:58:07 (UTC)
 ================================================================================
 
 #!/usr/bin/env bash
@@ -1321,7 +1327,8 @@ TSP_SOLUTION="$TSP_ROOT/tsp.slnx"
 TSP_CLI_PROJECT="$TSP_ROOT/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj"
 TSP_ARTIFACTS="$TSP_ROOT/artifacts"
 TSP_CONFIGURATION="${TSP_CONFIGURATION:-Release}"
-TSP_FALLBACK_VERSION="2.0.0"
+TSP_DOTNET_MAJOR=11
+TSP_FALLBACK_VERSION="3.0.0"
 export TSP_ROOT TSP_SOLUTION TSP_CLI_PROJECT TSP_ARTIFACTS TSP_CONFIGURATION
 
 export DOTNET_NOLOGO=1
@@ -1350,6 +1357,14 @@ die() { log_error "$*"; exit 1; }
 
 has_command() { command -v "$1" >/dev/null 2>&1; }
 require_command() { has_command "$1" || die "required command not found: $1${2:+ ($2)}"; }
+
+require_dotnet() {
+    local hint="install the .NET $TSP_DOTNET_MAJOR SDK; on Fedora run: sudo dnf install dotnet-sdk-$TSP_DOTNET_MAJOR.0"
+    require_command dotnet "$hint"
+    local version
+    version="$(cd "$TSP_ROOT" && dotnet --version 2>/dev/null)" || die "no .NET SDK matches global.json ($hint)"
+    [ "${version%%.*}" -ge "$TSP_DOTNET_MAJOR" ] || die ".NET SDK $version is too old ($hint)"
+}
 
 in_git_repo() { git -C "$TSP_ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; }
 
@@ -1422,16 +1437,16 @@ fi
 
 ================================================================================
 FILE:     scripts/publish.sh
-SIZE:     1.06 KB (1090 bytes)
+SIZE:     1.03 KB (1056 bytes)
 LINES:    37
-SHA256:   9ae3a87f577611de4787767aa607e5de7c0c3413166fed0a36f80f2d0c8d9109
-MODIFIED: 2026-11-04 14:59:45 (UTC)
+SHA256:   5c787b9a4af593484afd2d2cd0b914380b6bcc4a3d8f773b982e9fd0373e5c19
+MODIFIED: 2026-12-02 13:58:17 (UTC)
 ================================================================================
 
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-require_command dotnet "install the .NET 10 SDK"
+require_dotnet
 
 rid="${1:-$(host_rid)}"
 version="$(tsp_version)"
@@ -1469,16 +1484,16 @@ fi
 
 ================================================================================
 FILE:     scripts/run.sh
-SIZE:     0.23 KB (237 bytes)
+SIZE:     0.20 KB (203 bytes)
 LINES:    11
-SHA256:   a719199c0b776a09ee1bc865d90f5d8098576ee6ab60f628be432ffb1798d561
-MODIFIED: 2026-11-04 14:00:22 (UTC)
+SHA256:   7c998bd6df0d5384ea305c4933b6a658f52b0ba939e842291812089a774a79b3
+MODIFIED: 2026-12-02 13:58:10 (UTC)
 ================================================================================
 
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-require_command dotnet "install the .NET 10 SDK"
+require_dotnet
 
 if [ "$#" -eq 0 ]; then
     set -- benchmark --cities 25 --pattern random --seed 42
@@ -1490,19 +1505,18 @@ tsp_cli "$@"
 
 ================================================================================
 FILE:     scripts/smoke.sh
-SIZE:     1.62 KB (1655 bytes)
-LINES:    62
-SHA256:   b66fa9f47d09b39d312bf41fc1cbf0b407ae9d6c75d2217eeb85f7fd2aedcb0d
-MODIFIED: 2026-11-04 14:00:58 (UTC)
+SIZE:     1.59 KB (1624 bytes)
+LINES:    61
+SHA256:   cd5f1964a0c287e187d84c4c506111d06b3c13d090276128b73353c1c3c52a34
+MODIFIED: 2026-12-02 13:58:22 (UTC)
 ================================================================================
 
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-require_command dotnet "install the .NET 10 SDK"
-
 TSP_SMOKE_COMMAND=("$@")
 if [ "${#TSP_SMOKE_COMMAND[@]}" -eq 0 ]; then
+    require_dotnet
     TSP_SMOKE_COMMAND=(tsp_cli)
 fi
 
@@ -1562,25 +1576,27 @@ log_info "All smoke checks passed"
 
 ================================================================================
 FILE:     scripts/test.sh
-SIZE:     0.46 KB (472 bytes)
-LINES:    19
-SHA256:   a778085172ca943c239d6f54563d6ee25ac353c5892ee86bc7773cfe1313e1fe
-MODIFIED: 2026-11-04 14:00:22 (UTC)
+SIZE:     0.51 KB (523 bytes)
+LINES:    21
+SHA256:   aa3cdb5786a332c558419d2fd10cb9d2e92187478d3d6de1c3f0abb34616dc16
+MODIFIED: 2026-12-02 13:58:13 (UTC)
 ================================================================================
 
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-require_command dotnet "install the .NET 10 SDK"
+require_dotnet
 
 results="$TSP_ARTIFACTS/test-results"
+timeout="${TSP_TEST_TIMEOUT:-10m}"
 rm -rf "$results"
 
-log_step "Testing $TSP_CONFIGURATION"
+log_step "Testing $TSP_CONFIGURATION (run timeout $timeout)"
 dotnet test \
     --solution "$TSP_SOLUTION" \
     --configuration "$TSP_CONFIGURATION" \
     --no-build \
+    --timeout "$timeout" \
     --results-directory "$results" \
     --coverage \
     --coverage-output-format cobertura \
@@ -5021,9 +5037,9 @@ MODIFIED: 2026-11-04 13:49:30 (UTC)
 
 
 ===============================================================================
-EXPORT COMPLETED (UTC): 2026-12-02 11:11:21
+EXPORT COMPLETED (UTC): 2026-12-02 14:36:35
 Total Files Exported:   92
-Total Source Size:      0.13 MB (132265 bytes)
+Total Source Size:      0.13 MB (132928 bytes)
 Output File:            /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
 ===============================================================================
-DUMP SHA256 (of all lines above this one): d7f1840f57879c14eb789c1b3bbc3e56cbd5289b5094bda045f89ae4f80f3173
+DUMP SHA256 (of all lines above this one): f3866a104692d8464bef24b818bd4cbebd43699bebb4499cec2f094e9bc88b59
