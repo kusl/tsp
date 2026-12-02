@@ -1,11 +1,9 @@
-ARG DOTNET_VERSION=10.0
+ARG DOTNET_VERSION=11.0
+ARG UBUNTU_CODENAME=resolute
 
-FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION} AS build
+FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-${UBUNTU_CODENAME}-aot AS build
 ARG TARGETARCH
-ARG VERSION=2.0.0
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends clang zlib1g-dev \
-    && rm -rf /var/lib/apt/lists/*
+ARG VERSION=3.0.0
 WORKDIR /source
 COPY global.json .editorconfig Directory.Build.props Directory.Packages.props ./
 COPY src/TravelingSalesman.Core/TravelingSalesman.Core.csproj src/TravelingSalesman.Core/
@@ -21,7 +19,7 @@ RUN dotnet publish src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj \
         --output /app \
         -p:Version="${VERSION}"
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:${DOTNET_VERSION}-noble-chiseled AS final
+FROM mcr.microsoft.com/dotnet/runtime-deps:${DOTNET_VERSION}-${UBUNTU_CODENAME}-chiseled AS final
 LABEL org.opencontainers.image.title="tsp" \
       org.opencontainers.image.description="Traveling Salesman Problem solver" \
       org.opencontainers.image.source="https://github.com/kusl/tsp"

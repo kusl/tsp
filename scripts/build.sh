@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-require_command dotnet "install the .NET 10 SDK"
+require_dotnet
 
 version="$(tsp_version)"
 log_step "Restoring $TSP_SOLUTION"

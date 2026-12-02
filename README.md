@@ -4,7 +4,7 @@
 [![Release](https://github.com/kusl/tsp/actions/workflows/release.yml/badge.svg)](https://github.com/kusl/tsp/actions/workflows/release.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE.txt)
 
-A Traveling Salesman Problem solver for the command line, written in C# 14 on .NET 10 and shipped as a single Native AOT binary.
+A Traveling Salesman Problem solver for the command line, written in C# 15 on .NET 11 and shipped as a single Native AOT binary.
 
 It generates a problem (random, circle or grid layouts), solves it with one of four algorithms and prints the route, or benchmarks every algorithm against the same problem.
 
@@ -25,6 +25,8 @@ Or run it in a container with Podman:
 podman build --file Containerfile --tag localhost/tsp .
 podman run --rm localhost/tsp solve --cities 20 --algorithm genetic --plot
 ```
+
+The image is built on `mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot` and runs on `mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled` (Ubuntu 26.04, no shell, non-root).
 
 ## Usage
 
@@ -77,7 +79,7 @@ Every solver starts from city 0, honours cancellation (Ctrl+C exits with code 13
 
 ## Development
 
-Requirements: the .NET 10 SDK (`sudo dnf install dotnet-sdk-10.0` on Fedora). Optional: `clang zlib-ng-compat-devel` for Native AOT, `podman` for the container image, `ShellCheck` for script linting.
+Requirements: the .NET 11 SDK (`sudo dnf install dotnet-sdk-11.0` on Fedora). Optional: `clang zlib-ng-compat-devel` for Native AOT, `podman` for the container image, `ShellCheck` for script linting.
 
 Everything runs through bash scripts in `scripts/`, which need no execute bit. One command runs the whole pipeline locally:
 
@@ -90,7 +92,7 @@ time bash scripts/ci.sh
 | `ci.sh` | Lint, build, test, smoke test, run, publish, container and export, in that order. Accepts `--clean`, `--skip-publish`, `--skip-container`, `--skip-export` |
 | `lint.sh` | `bash -n` and ShellCheck over every script |
 | `build.sh` | Restore and build the solution in Release |
-| `test.sh` | Run every test project on Microsoft Testing Platform with Cobertura coverage into `artifacts/test-results` |
+| `test.sh` | Run every test project on Microsoft Testing Platform with Cobertura coverage into `artifacts/test-results`, under a run-wide timeout (`TSP_TEST_TIMEOUT`, default `10m`) |
 | `smoke.sh` | Exercise the CLI end to end; pass a command (a binary or `podman run --rm image`) to smoke test something else |
 | `run.sh` | Run the CLI; defaults to `benchmark --cities 25 --pattern random --seed 42` |
 | `publish.sh [rid]` | Native AOT publish to `artifacts/release/tsp-<rid>` and smoke test it when it runs on this machine |
@@ -119,8 +121,8 @@ Design notes:
 - Solvers work on index permutations over a precomputed `DistanceMatrix`, report progress through `IProgress<SolverProgress>` and keep no state between calls.
 - `Tour` and `TspProblem` validate their input and are immutable.
 - Time is measured through `TimeProvider`, so benchmarks are testable.
-- Options are validated records (C# 14 `field` accessors). Formatting uses C# 14 extension members.
-- The build uses `tsp.slnx`, central package management, `UseArtifactsOutput`, `TreatWarningsAsErrors` and the latest analyzers. `global.json` pins the .NET 10 SDK band and opts `dotnet test` into Microsoft Testing Platform.
+- Options are validated records using `field` accessors. Formatting uses extension members.
+- The build uses `tsp.slnx`, central package management, `UseArtifactsOutput`, `TreatWarningsAsErrors` and the latest .NET 11 analyzers. `global.json` pins the .NET 11 SDK band and opts `dotnet test` into Microsoft Testing Platform.
 
 ## License
 

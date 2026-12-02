@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tsp — Traveling Salesman Problem solver</title>
-  <meta name="description" content="A .NET 10 Native AOT command line solver for the Traveling Salesman Problem with four algorithms and a benchmark mode.">
+  <meta name="description" content="A .NET 11 Native AOT command line solver for the Traveling Salesman Problem with four algorithms and a benchmark mode.">
   <style>
     :root {
       --bg: #ffffff;
@@ -49,7 +49,7 @@
 <body>
 <main>
   <h1>tsp</h1>
-  <p class="lead">A Traveling Salesman Problem solver for the command line, written in C# 14 on .NET 10 and shipped as a single Native AOT binary.</p>
+  <p class="lead">A Traveling Salesman Problem solver for the command line, written in C# 15 on .NET 11 and shipped as a single Native AOT binary.</p>
 
   <h2>The problem</h2>
   <p>Given a set of cities and the distance between every pair, the Traveling Salesman Problem asks for the shortest round trip that visits each city exactly once and returns to the start. It is NP-hard: the number of distinct tours of <em>n</em> cities is (<em>n</em> − 1)!/2, so exact search stops being practical after a few dozen cities. Logistics, circuit board drilling, genome assembly and telescope scheduling all reduce to it, which is why fast heuristics matter.</p>
@@ -80,7 +80,7 @@ podman run --rm localhost/tsp benchmark --cities 40 --seed 42</code></pre>
   <pre><code>git clone https://github.com/kusl/tsp.git
 cd tsp
 time bash scripts/ci.sh</code></pre>
-  <p>The pipeline lints the scripts, builds the solution, runs the xUnit v3 and Reqnroll tests on Microsoft Testing Platform, smoke tests the CLI, publishes a Native AOT binary, builds the container image and exports the source to <code>docs/llm/dump.txt</code>.</p>
+  <p>The pipeline lints the scripts, builds the solution with the .NET 11 SDK, runs the xUnit v3 and Reqnroll tests on Microsoft Testing Platform, smoke tests the CLI, publishes a Native AOT binary, builds the container image and exports the source to <code>docs/llm/dump.txt</code>.</p>
 
   <footer>
     <a href="https://github.com/kusl/tsp">github.com/kusl/tsp</a> · Licensed under the GNU AGPL v3

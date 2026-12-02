@@ -12,6 +12,9 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+env:
+  DOTNET_VERSION: 11.0.x
+
 jobs:
   verify:
     name: Build and test
@@ -23,7 +26,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: ${{ env.DOTNET_VERSION }}
       - run: bash scripts/ci.sh --skip-publish --skip-container --skip-export
 
   publish:
@@ -51,7 +54,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: ${{ env.DOTNET_VERSION }}
       - run: bash scripts/publish.sh ${{ matrix.rid }}
         shell: bash
       - uses: actions/upload-artifact@v7

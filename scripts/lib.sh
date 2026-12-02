@@ -7,7 +7,8 @@ TSP_SOLUTION="$TSP_ROOT/tsp.slnx"
 TSP_CLI_PROJECT="$TSP_ROOT/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj"
 TSP_ARTIFACTS="$TSP_ROOT/artifacts"
 TSP_CONFIGURATION="${TSP_CONFIGURATION:-Release}"
-TSP_FALLBACK_VERSION="2.0.0"
+TSP_DOTNET_MAJOR=11
+TSP_FALLBACK_VERSION="3.0.0"
 export TSP_ROOT TSP_SOLUTION TSP_CLI_PROJECT TSP_ARTIFACTS TSP_CONFIGURATION
 
 export DOTNET_NOLOGO=1
@@ -36,6 +37,14 @@ die() { log_error "$*"; exit 1; }
 
 has_command() { command -v "$1" >/dev/null 2>&1; }
 require_command() { has_command "$1" || die "required command not found: $1${2:+ ($2)}"; }
+
+require_dotnet() {
+    local hint="install the .NET $TSP_DOTNET_MAJOR SDK; on Fedora run: sudo dnf install dotnet-sdk-$TSP_DOTNET_MAJOR.0"
+    require_command dotnet "$hint"
+    local version
+    version="$(cd "$TSP_ROOT" && dotnet --version 2>/dev/null)" || die "no .NET SDK matches global.json ($hint)"
+    [ "${version%%.*}" -ge "$TSP_DOTNET_MAJOR" ] || die ".NET SDK $version is too old ($hint)"
+}
 
 in_git_repo() { git -C "$TSP_ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; }
 

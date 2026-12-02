@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-require_command dotnet "install the .NET 10 SDK"
-
 TSP_SMOKE_COMMAND=("$@")
 if [ "${#TSP_SMOKE_COMMAND[@]}" -eq 0 ]; then
+    require_dotnet
     TSP_SMOKE_COMMAND=(tsp_cli)
 fi
 

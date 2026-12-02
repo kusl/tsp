@@ -13,6 +13,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  DOTNET_VERSION: 11.0.x
+
 jobs:
   verify:
     name: Build, test and publish
@@ -24,7 +27,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: ${{ env.DOTNET_VERSION }}
       - run: bash scripts/ci.sh --skip-container --skip-export
       - uses: actions/upload-artifact@v7
         if: always()
