@@ -4,12 +4,8 @@ shellcheck passed
 ==> [build]
 ==> Restoring /home/kushal/src/dotnet/tsp/tsp.slnx
   Determining projects to restore...
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 21 ms).
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 22 ms).
-  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Specs/TravelingSalesman.Specs.csproj (in 38 ms).
-  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Core.Tests/TravelingSalesman.Core.Tests.csproj (in 37 ms).
-  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Cli.Tests/TravelingSalesman.Cli.Tests.csproj (in 38 ms).
-==> Building Release (version 2026.12.6.263)
+  All projects are up-to-date for restore.
+==> Building Release (version 2026.12.6.264)
   TravelingSalesman.Core -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
   TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli/release/tsp.dll
   TravelingSalesman.Core.Tests -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll
@@ -20,7 +16,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:01.05
+Time Elapsed 00:00:00.43
 ==> [test]
 ==> Testing Release (run timeout 10m)
 Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64)
@@ -30,23 +26,23 @@ Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.C
 -> Loading plugin /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll
 -> Using reqnroll.json
 /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (885ms)
-/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (993ms)
-/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 143ms)
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (978ms)
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 146ms)
 Merging compatible artifacts produced by different test applications...
 
   Out of process file artifacts produced:
-    - /home/kushal/src/dotnet/tsp/artifacts/test-results/merged/merged-7b532b26c0b32db437e3b92851a63470.cobertura.xml
+    - /home/kushal/src/dotnet/tsp/artifacts/test-results/merged/merged-1771b6c9c09b623d545017ca51a41f11.cobertura.xml
 
 Test run summary: Passed!
-  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (993ms)
-  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 143ms)
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (978ms)
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 146ms)
   /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (885ms)
 
   total: 176
   failed: 0
   succeeded: 176
   skipped: 0
-  duration: 2s 236ms
+  duration: 2s 207ms
 Test results and coverage: /home/kushal/src/dotnet/tsp/artifacts/test-results
 ==> [smoke]
 ==> Smoke testing the CLI
@@ -71,17 +67,17 @@ Benchmark of 4 algorithms on 25 cities
 
 Rank  Algorithm                  Distance   vs best   Time (ms)
 ---------------------------------------------------------------
-1     Simulated Annealing          397.30    0.00 %        36.0
-2     2-Opt                        413.20    4.00 %         0.7
-3     Genetic Algorithm            414.67    4.37 %        11.0
-4     Nearest Neighbor             429.83    8.19 %         1.3
+1     Simulated Annealing          397.30    0.00 %        34.5
+2     2-Opt                        413.20    4.00 %         0.5
+3     Genetic Algorithm            414.67    4.37 %        10.8
+4     Nearest Neighbor             429.83    8.19 %         1.4
 
 Best: Simulated Annealing (397.30)
 ==> [publish]
-==> Publishing Native AOT binary for linux-x64 (version 2026.12.6.263)
+==> Publishing Native AOT binary for linux-x64 (version 2026.12.6.264)
   Determining projects to restore...
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 23 ms).
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 23 ms).
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 7 ms).
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 7 ms).
   TravelingSalesman.Core -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
   TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli/release_linux-x64/tsp.dll
   Generating native code
@@ -104,7 +100,7 @@ Created /home/kushal/src/dotnet/tsp/artifacts/release/tsp-linux-x64 (3.3M)
   ok    tsp  (rejected)
 All smoke checks passed
 ==> [container]
-==> Building localhost/tsp:dev with podman (version 2026.12.6.263)
+==> Building localhost/tsp:dev with podman (version 2026.12.6.264)
 [1/2] STEP 1/10: FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot AS build
 [1/2] STEP 2/10: ARG TARGETARCH
 --> Using cache 24dd84f19f73e90e41c6fb701de81f1eef30007fe0df507a5dbc53cf5f6f96d1
@@ -116,24 +112,27 @@ All smoke checks passed
 --> Using cache ee3a79b30eda152bb1b61bcf6e06325d87858b41fcc1013fc192e4454ed036e3
 --> ee3a79b30eda
 [1/2] STEP 5/10: COPY global.json .editorconfig Directory.Build.props Directory.Packages.props ./
+--> Using cache fdd258c10201a02d3776c90d90f36f908eac62e08c0a2e51f9ccc8afe294a3ba
 --> fdd258c10201
 [1/2] STEP 6/10: COPY src/TravelingSalesman.Core/TravelingSalesman.Core.csproj src/TravelingSalesman.Core/
+--> Using cache 6b05172346301e7b0b34674c4a91fba2fcf3cefd9355ebbb429fcfaa7753305e
 --> 6b0517234630
 [1/2] STEP 7/10: COPY src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj src/TravelingSalesman.Cli/
+--> Using cache f8a9668844908b71e7d2a0df7c77ce7f984c679f1a9b1cdcb6acbd12bcb39feb
 --> f8a966884490
 [1/2] STEP 8/10: RUN case "${TARGETARCH:-amd64}" in arm64) rid=linux-arm64 ;; *) rid=linux-x64 ;; esac     && echo "$rid" > /tmp/rid     && dotnet restore src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj --runtime "$rid"
   Determining projects to restore...
-  Restored /source/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 9.3 sec).
-  Restored /source/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 9.3 sec).
---> 8bf83d5d87a1
+  Restored /source/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 3.36 sec).
+  Restored /source/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 4.8 sec).
+--> d86c08744767
 [1/2] STEP 9/10: COPY src/ src/
---> 2f5b86773fdd
+--> a540beaf3f7a
 [1/2] STEP 10/10: RUN dotnet publish src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj         --configuration Release         --runtime "$(cat /tmp/rid)"         --no-restore         --output /app         -p:Version="${VERSION}"
   TravelingSalesman.Core -> /source/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
   TravelingSalesman.Cli -> /source/artifacts/bin/TravelingSalesman.Cli/release_linux-x64/tsp.dll
   Generating native code
   TravelingSalesman.Cli -> /app/
---> 958217c1d900
+--> 22c38ad73073
 [2/2] STEP 1/6: FROM mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled AS final
 [2/2] STEP 2/6: LABEL org.opencontainers.image.title="tsp"       org.opencontainers.image.description="Traveling Salesman Problem solver"       org.opencontainers.image.source="https://github.com/kusl/tsp"
 --> Using cache dc211147639549aa9966974a5e7b6f9f9a33b674879b1b36d32ebd25e5204511
@@ -142,14 +141,14 @@ All smoke checks passed
 --> Using cache 400a5b83df4e8cc36eb9b2ece7277cb264b6318a18eec8b1ec03b87556198ce2
 --> 400a5b83df4e
 [2/2] STEP 4/6: COPY --from=build /app/tsp ./tsp
---> 4b3a2192d270
+--> 294efe7d8dd7
 [2/2] STEP 5/6: USER $APP_UID
---> 9ea89110ce83
+--> d1e170d8fdc4
 [2/2] STEP 6/6: ENTRYPOINT ["/app/tsp"]
 [2/2] COMMIT localhost/tsp:dev
---> f92230bc352c
+--> 74215c02f7ed
 Successfully tagged localhost/tsp:dev
-f92230bc352caa816b7ce98eacd7cca366c07a8307f01ed7ef5c8c5a12098c89
+74215c02f7ed772b3512532dd4f87b1df9ac174b59a0f820c35581369dde98d5
 ==> Smoke testing the CLI
   ok    tsp --version
   ok    tsp --help
@@ -271,10 +270,10 @@ Total source size: 0.13 MB across 92 files
 ==> Summary
   lint          1s
   build         1s
-  test          3s
+  test          2s
   smoke        10s
-  run           0s
-  publish       4s
-  container    26s
+  run           1s
+  publish       3s
+  container    20s
   export        1s
 All steps completed successfully

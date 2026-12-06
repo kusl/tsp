@@ -1,8 +1,8 @@
-kushal@fedora:~/src/bash$ cd ~/src/dotnet/tsp/; time bash scripts/ci.sh > docs/llm/vendor/claude/terminal.txt; time dotnet --info; time dotnet list package; dotnet list package --outdated;
+kushal@fedora:~/src/bash$ cd ~/src/dotnet/tsp/; time bash scripts/ci.sh > docs/llm/vendor/claude/output.txt; time dotnet --info; time dotnet list package; dotnet list package --outdated;
 
-real	0m42.754s
-user	0m30.215s
-sys	0m9.144s
+real	0m39.156s
+user	0m30.291s
+sys	0m8.416s
 .NET SDK:
  Version:           11.0.100
  Commit:            297acf930f
@@ -55,8 +55,8 @@ Learn more:
 Download .NET:
   https://aka.ms/dotnet/download
 
-real	0m0.034s
-user	0m0.014s
+real	0m0.025s
+user	0m0.012s
 sys	0m0.013s
 Restore complete (0.1s)
 
@@ -77,129 +77,6 @@ Project 'TravelingSalesman.Cli.Tests' has the following package references
    [net11.0]: 
    Top-level Package                                Requested   Resolved
    > Microsoft.Testing.Extensions.CodeCoverage      18.12.0     18.12.0 
-   > xunit.v3                                       4.0.3       4.0.3   
-
-Project 'TravelingSalesman.Core.Tests' has the following package references
-   [net11.0]: 
-   Top-level Package                                Requested   Resolved
-   > Microsoft.Testing.Extensions.CodeCoverage      18.12.0     18.12.0 
-   > xunit.v3                                       4.0.3       4.0.3   
-
-Project 'TravelingSalesman.Specs' has the following package references
-   [net11.0]: 
-   Top-level Package                                Requested   Resolved
-   > Microsoft.Testing.Extensions.CodeCoverage      18.12.0     18.12.0 
-   > Reqnroll.xunit.v3                              3.3.4       3.3.4   
-   > xunit.v3                                       4.0.3       4.0.3   
-
-(A) : Auto-referenced package.
-
-real	0m1.255s
-user	0m0.926s
-sys	0m0.317s
-Restore complete (0.1s)
-
-Build succeeded in 0.1s
-
-The following sources were used:
-   https://api.nuget.org/v3/index.json
-
-The given project `TravelingSalesman.Cli` has no updates given the current sources.
-The given project `TravelingSalesman.Core` has no updates given the current sources.
-Project `TravelingSalesman.Cli.Tests` has the following updates to its packages
-   [net11.0]: 
-   Top-level Package      Requested   Resolved   Latest
-   > xunit.v3             4.0.3       4.0.3      4.0.4 
-
-Project `TravelingSalesman.Core.Tests` has the following updates to its packages
-   [net11.0]: 
-   Top-level Package      Requested   Resolved   Latest
-   > xunit.v3             4.0.3       4.0.3      4.0.4 
-
-Project `TravelingSalesman.Specs` has the following updates to its packages
-   [net11.0]: 
-   Top-level Package      Requested   Resolved   Latest
-   > xunit.v3             4.0.3       4.0.3      4.0.4 
-
-kushal@fedora:~/src/dotnet/tsp$ cd ~/src/dotnet/tsp/; time bash scripts/ci.sh > docs/llm/vendor/claude/output.txt; time dotnet --info; time dotnet list package; dotnet list package --outdated;
-
-real	0m46.630s
-user	0m30.101s
-sys	0m9.761s
-.NET SDK:
- Version:           11.0.100
- Commit:            297acf930f
- Workload version:  11.0.100.1
- MSBuild version:   18.12.2-1.26529.118+297acf930
-
-Runtime Environment:
- OS Name:     fedora
- OS Version:  45
- OS Platform: Linux
- RID:         fedora.45-x64
- Base Path:   /usr/lib64/dotnet/sdk/11.0.100
-
-.NET workloads installed:
- [android]
-   Installation Source: SDK 11.0.100
-   Manifest Version:    37.2.31/11.0.100
-   Manifest Path:       /home/kushal/.dotnet/sdk-manifests/11.0.100/microsoft.net.sdk.android/37.2.31/WorkloadManifest.json
-   Install Type:        FileBased
-
-Configured to use workload sets when installing new manifests.
-
-Host:
-  Version:      11.0.0
-  Architecture: x64
-  Commit:       297acf930f
-
-.NET SDKs installed:
-  10.0.115 [/usr/lib64/dotnet/sdk]
-  11.0.100 [/usr/lib64/dotnet/sdk]
-
-.NET runtimes installed:
-  Microsoft.AspNetCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
-  Microsoft.AspNetCore.App 11.0.0 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
-  Microsoft.NETCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
-  Microsoft.NETCore.App 11.0.0 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
-
-Other architectures found:
-  None
-
-Environment variables:
-  Not set
-
-global.json file:
-  /home/kushal/src/dotnet/tsp/global.json
-
-Learn more:
-  https://aka.ms/dotnet/info
-
-Download .NET:
-  https://aka.ms/dotnet/download
-
-real	0m0.022s
-user	0m0.011s
-sys	0m0.011s
-Restore complete (0.1s)
-
-Build succeeded in 0.1s
-Project 'TravelingSalesman.Cli' has the following package references
-   [net11.0]: 
-   Top-level Package                     Requested    Resolved
-   > Microsoft.DotNet.ILCompiler   (A)   [11.0.0, )   11.0.0  
-   > Microsoft.NET.ILLink.Tasks    (A)   [11.0.0, )   11.0.0  
-   > System.CommandLine                  3.0.0        3.0.0   
-
-Project 'TravelingSalesman.Core' has the following package references
-   [net11.0]: 
-   Top-level Package                    Requested    Resolved
-   > Microsoft.NET.ILLink.Tasks   (A)   [11.0.0, )   11.0.0  
-
-Project 'TravelingSalesman.Cli.Tests' has the following package references
-   [net11.0]: 
-   Top-level Package                                Requested   Resolved
-   > Microsoft.Testing.Extensions.CodeCoverage      18.12.0     18.12.0 
    > xunit.v3                                       4.0.4       4.0.4   
 
 Project 'TravelingSalesman.Core.Tests' has the following package references
@@ -217,9 +94,9 @@ Project 'TravelingSalesman.Specs' has the following package references
 
 (A) : Auto-referenced package.
 
-real	0m1.249s
-user	0m0.946s
-sys	0m0.309s
+real	0m1.280s
+user	0m0.982s
+sys	0m0.305s
 Restore complete (0.1s)
 
 Build succeeded in 0.1s
