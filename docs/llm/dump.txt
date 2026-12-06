@@ -1,8 +1,8 @@
 ===============================================================================
 PROJECT EXPORT
-Generated (UTC): 2026-12-06 00:06:44
+Generated (UTC): 2026-12-06 00:09:18
 Project Path:    /home/kushal/src/dotnet/tsp
-Git Commit:      29d5aa631ca7b4aa48c6dda71e3dc23deac05f18
+Git Commit:      f0262e4aab23a681b26eac92295bf00029c65efb
 Git Branch:      master
 Git Dirty:       yes (uncommitted changes are included below)
 .NET SDK:        11.0.100
@@ -521,8 +521,8 @@ MODIFIED: 2026-12-02 13:57:37 (UTC)
 FILE:     Directory.Packages.props
 SIZE:     0.69 KB (708 bytes)
 LINES:    16
-SHA256:   78055dc21a8a4a38b26dc39c5fa35396103e6211837fbebb10904244019e1a57
-MODIFIED: 2026-12-01 23:38:09 (UTC)
+SHA256:   bb439296e4360fe9deff812c86ae748c919eb17ad8efe07c4bd01dd7bb9fe11c
+MODIFIED: 2026-12-06 00:07:54 (UTC)
 ================================================================================
 
 <Project>
@@ -536,9 +536,9 @@ MODIFIED: 2026-12-01 23:38:09 (UTC)
   <ItemGroup>
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="Reqnroll.xunit.v3" Version="3.3.4" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-    <PackageVersion Include="xunit.v3.assert" Version="4.0.3" />
-    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.3" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.assert" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.4" />
   </ItemGroup>
 </Project>
 
@@ -5037,9 +5037,9 @@ MODIFIED: 2026-11-04 13:49:30 (UTC)
 
 
 ===============================================================================
-EXPORT COMPLETED (UTC): 2026-12-06 00:06:45
+EXPORT COMPLETED (UTC): 2026-12-06 00:09:19
 Total Files Exported:   92
 Total Source Size:      0.13 MB (132928 bytes)
 Output File:            /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
 ===============================================================================
-DUMP SHA256 (of all lines above this one): 3de94ce08345a3069ee8739ec1facbbe10623bb9b3be7648a5abd6bcc9219cd0
+DUMP SHA256 (of all lines above this one): 07434f8fe829c24906d3b28f2ad41229a0252afdefb4891ad014d73120641bfb

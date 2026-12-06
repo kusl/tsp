@@ -1,0 +1,280 @@
+==> [lint]
+==> Checking shell scripts
+shellcheck passed
+==> [build]
+==> Restoring /home/kushal/src/dotnet/tsp/tsp.slnx
+  Determining projects to restore...
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 21 ms).
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 22 ms).
+  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Specs/TravelingSalesman.Specs.csproj (in 38 ms).
+  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Core.Tests/TravelingSalesman.Core.Tests.csproj (in 37 ms).
+  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Cli.Tests/TravelingSalesman.Cli.Tests.csproj (in 38 ms).
+==> Building Release (version 2026.12.6.263)
+  TravelingSalesman.Core -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
+  TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli/release/tsp.dll
+  TravelingSalesman.Core.Tests -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll
+  TravelingSalesman.Specs -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll
+  TravelingSalesman.Cli.Tests -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.05
+==> [test]
+==> Testing Release (run timeout 10m)
+Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64)
+Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64)
+Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64)
+-> Loading plugin /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/Reqnroll.xUnit3.ReqnrollPlugin.dll
+-> Loading plugin /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll
+-> Using reqnroll.json
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (885ms)
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (993ms)
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 143ms)
+Merging compatible artifacts produced by different test applications...
+
+  Out of process file artifacts produced:
+    - /home/kushal/src/dotnet/tsp/artifacts/test-results/merged/merged-7b532b26c0b32db437e3b92851a63470.cobertura.xml
+
+Test run summary: Passed!
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (993ms)
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 143ms)
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (885ms)
+
+  total: 176
+  failed: 0
+  succeeded: 176
+  skipped: 0
+  duration: 2s 236ms
+Test results and coverage: /home/kushal/src/dotnet/tsp/artifacts/test-results
+==> [smoke]
+==> Smoke testing the CLI
+  ok    tsp --version
+  ok    tsp --help
+  ok    tsp algorithms
+  ok    tsp solve --cities 15 --seed 7 --algorithm nearest-neighbor
+  ok    tsp solve --cities 15 --seed 7 --algorithm two-opt
+  ok    tsp solve --cities 15 --seed 7 --algorithm simulated-annealing
+  ok    tsp solve --cities 15 --seed 7 --algorithm genetic
+  ok    tsp solve --cities 9 --pattern grid --route
+  ok    tsp solve --cities 12 --pattern circle --plot
+  ok    tsp benchmark --cities 15 --seed 42
+  ok    tsp solve --cities 1 (rejected)
+  ok    tsp solve --pattern spiral (rejected)
+  ok    tsp solve --algorithm brute-force (rejected)
+  ok    tsp  (rejected)
+All smoke checks passed
+==> [run]
+==> tsp benchmark --cities 25 --pattern random --seed 42
+Benchmark of 4 algorithms on 25 cities
+
+Rank  Algorithm                  Distance   vs best   Time (ms)
+---------------------------------------------------------------
+1     Simulated Annealing          397.30    0.00 %        36.0
+2     2-Opt                        413.20    4.00 %         0.7
+3     Genetic Algorithm            414.67    4.37 %        11.0
+4     Nearest Neighbor             429.83    8.19 %         1.3
+
+Best: Simulated Annealing (397.30)
+==> [publish]
+==> Publishing Native AOT binary for linux-x64 (version 2026.12.6.263)
+  Determining projects to restore...
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 23 ms).
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 23 ms).
+  TravelingSalesman.Core -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
+  TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli/release_linux-x64/tsp.dll
+  Generating native code
+  TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/publish/linux-x64/
+Created /home/kushal/src/dotnet/tsp/artifacts/release/tsp-linux-x64 (3.3M)
+==> Smoke testing the CLI
+  ok    tsp --version
+  ok    tsp --help
+  ok    tsp algorithms
+  ok    tsp solve --cities 15 --seed 7 --algorithm nearest-neighbor
+  ok    tsp solve --cities 15 --seed 7 --algorithm two-opt
+  ok    tsp solve --cities 15 --seed 7 --algorithm simulated-annealing
+  ok    tsp solve --cities 15 --seed 7 --algorithm genetic
+  ok    tsp solve --cities 9 --pattern grid --route
+  ok    tsp solve --cities 12 --pattern circle --plot
+  ok    tsp benchmark --cities 15 --seed 42
+  ok    tsp solve --cities 1 (rejected)
+  ok    tsp solve --pattern spiral (rejected)
+  ok    tsp solve --algorithm brute-force (rejected)
+  ok    tsp  (rejected)
+All smoke checks passed
+==> [container]
+==> Building localhost/tsp:dev with podman (version 2026.12.6.263)
+[1/2] STEP 1/10: FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot AS build
+[1/2] STEP 2/10: ARG TARGETARCH
+--> Using cache 24dd84f19f73e90e41c6fb701de81f1eef30007fe0df507a5dbc53cf5f6f96d1
+--> 24dd84f19f73
+[1/2] STEP 3/10: ARG VERSION=3.0.0
+--> Using cache 49f268dd2ee4af8e648bd27b1c9c6de7cb4127a6dd899744172f865337914630
+--> 49f268dd2ee4
+[1/2] STEP 4/10: WORKDIR /source
+--> Using cache ee3a79b30eda152bb1b61bcf6e06325d87858b41fcc1013fc192e4454ed036e3
+--> ee3a79b30eda
+[1/2] STEP 5/10: COPY global.json .editorconfig Directory.Build.props Directory.Packages.props ./
+--> fdd258c10201
+[1/2] STEP 6/10: COPY src/TravelingSalesman.Core/TravelingSalesman.Core.csproj src/TravelingSalesman.Core/
+--> 6b0517234630
+[1/2] STEP 7/10: COPY src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj src/TravelingSalesman.Cli/
+--> f8a966884490
+[1/2] STEP 8/10: RUN case "${TARGETARCH:-amd64}" in arm64) rid=linux-arm64 ;; *) rid=linux-x64 ;; esac     && echo "$rid" > /tmp/rid     && dotnet restore src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj --runtime "$rid"
+  Determining projects to restore...
+  Restored /source/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 9.3 sec).
+  Restored /source/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 9.3 sec).
+--> 8bf83d5d87a1
+[1/2] STEP 9/10: COPY src/ src/
+--> 2f5b86773fdd
+[1/2] STEP 10/10: RUN dotnet publish src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj         --configuration Release         --runtime "$(cat /tmp/rid)"         --no-restore         --output /app         -p:Version="${VERSION}"
+  TravelingSalesman.Core -> /source/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
+  TravelingSalesman.Cli -> /source/artifacts/bin/TravelingSalesman.Cli/release_linux-x64/tsp.dll
+  Generating native code
+  TravelingSalesman.Cli -> /app/
+--> 958217c1d900
+[2/2] STEP 1/6: FROM mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled AS final
+[2/2] STEP 2/6: LABEL org.opencontainers.image.title="tsp"       org.opencontainers.image.description="Traveling Salesman Problem solver"       org.opencontainers.image.source="https://github.com/kusl/tsp"
+--> Using cache dc211147639549aa9966974a5e7b6f9f9a33b674879b1b36d32ebd25e5204511
+--> dc2111476395
+[2/2] STEP 3/6: WORKDIR /app
+--> Using cache 400a5b83df4e8cc36eb9b2ece7277cb264b6318a18eec8b1ec03b87556198ce2
+--> 400a5b83df4e
+[2/2] STEP 4/6: COPY --from=build /app/tsp ./tsp
+--> 4b3a2192d270
+[2/2] STEP 5/6: USER $APP_UID
+--> 9ea89110ce83
+[2/2] STEP 6/6: ENTRYPOINT ["/app/tsp"]
+[2/2] COMMIT localhost/tsp:dev
+--> f92230bc352c
+Successfully tagged localhost/tsp:dev
+f92230bc352caa816b7ce98eacd7cca366c07a8307f01ed7ef5c8c5a12098c89
+==> Smoke testing the CLI
+  ok    tsp --version
+  ok    tsp --help
+  ok    tsp algorithms
+  ok    tsp solve --cities 15 --seed 7 --algorithm nearest-neighbor
+  ok    tsp solve --cities 15 --seed 7 --algorithm two-opt
+  ok    tsp solve --cities 15 --seed 7 --algorithm simulated-annealing
+  ok    tsp solve --cities 15 --seed 7 --algorithm genetic
+  ok    tsp solve --cities 9 --pattern grid --route
+  ok    tsp solve --cities 12 --pattern circle --plot
+  ok    tsp benchmark --cities 15 --seed 42
+  ok    tsp solve --cities 1 (rejected)
+  ok    tsp solve --pattern spiral (rejected)
+  ok    tsp solve --algorithm brute-force (rejected)
+  ok    tsp  (rejected)
+All smoke checks passed
+==> [export]
+Starting project export...
+Project Path: /home/kushal/src/dotnet/tsp
+Output File:  /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
+Listing files via git...
+Found 92 files to export
+Processing (1/92): .containerignore
+Processing (2/92): .editorconfig
+Processing (3/92): .gitattributes
+Processing (4/92): .github/dependabot.yml
+Processing (5/92): .github/workflows/ci.yml
+Processing (6/92): .github/workflows/release.yml
+Processing (7/92): .gitignore
+Processing (8/92): .shellcheckrc
+Processing (9/92): Containerfile
+Processing (10/92): Directory.Build.props
+Processing (11/92): Directory.Packages.props
+Processing (12/92): README.md
+Processing (13/92): docs/index.html
+Processing (14/92): global.json
+Processing (15/92): scripts/build.sh
+Processing (16/92): scripts/checksums.sh
+Processing (17/92): scripts/ci.sh
+Processing (18/92): scripts/container.sh
+Processing (19/92): scripts/export.sh
+Processing (20/92): scripts/install.sh
+Processing (21/92): scripts/lib.sh
+Processing (22/92): scripts/lint.sh
+Processing (23/92): scripts/publish.sh
+Processing (24/92): scripts/run.sh
+Processing (25/92): scripts/smoke.sh
+Processing (26/92): scripts/test.sh
+Processing (27/92): scripts/version.sh
+Processing (28/92): src/TravelingSalesman.Cli/CliApplication.cs
+Processing (29/92): src/TravelingSalesman.Cli/Commands/AlgorithmsCommand.cs
+Processing (30/92): src/TravelingSalesman.Cli/Commands/BenchmarkCommand.cs
+Processing (31/92): src/TravelingSalesman.Cli/Commands/SolveCommand.cs
+Processing (32/92): src/TravelingSalesman.Cli/ExitCodes.cs
+Processing (33/92): src/TravelingSalesman.Cli/ProblemOptions.cs
+Processing (34/92): src/TravelingSalesman.Cli/Program.cs
+Processing (35/92): src/TravelingSalesman.Cli/Rendering/AsciiPlot.cs
+Processing (36/92): src/TravelingSalesman.Cli/Rendering/ConsoleRenderer.cs
+Processing (37/92): src/TravelingSalesman.Cli/Rendering/TourFormatting.cs
+Processing (38/92): src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj
+Processing (39/92): src/TravelingSalesman.Core/Benchmarking/BenchmarkResult.cs
+Processing (40/92): src/TravelingSalesman.Core/Benchmarking/BenchmarkRunner.cs
+Processing (41/92): src/TravelingSalesman.Core/City.cs
+Processing (42/92): src/TravelingSalesman.Core/CityGenerator.cs
+Processing (43/92): src/TravelingSalesman.Core/CityPattern.cs
+Processing (44/92): src/TravelingSalesman.Core/DistanceMatrix.cs
+Processing (45/92): src/TravelingSalesman.Core/Solvers/GeneticAlgorithmOptions.cs
+Processing (46/92): src/TravelingSalesman.Core/Solvers/GeneticAlgorithmSolver.cs
+Processing (47/92): src/TravelingSalesman.Core/Solvers/ITspSolver.cs
+Processing (48/92): src/TravelingSalesman.Core/Solvers/NearestNeighborSolver.cs
+Processing (49/92): src/TravelingSalesman.Core/Solvers/SimulatedAnnealingOptions.cs
+Processing (50/92): src/TravelingSalesman.Core/Solvers/SimulatedAnnealingSolver.cs
+Processing (51/92): src/TravelingSalesman.Core/Solvers/SolverCatalog.cs
+Processing (52/92): src/TravelingSalesman.Core/Solvers/SolverDescriptor.cs
+Processing (53/92): src/TravelingSalesman.Core/Solvers/SolverProgress.cs
+Processing (54/92): src/TravelingSalesman.Core/Solvers/TwoOptOptions.cs
+Processing (55/92): src/TravelingSalesman.Core/Solvers/TwoOptSolver.cs
+Processing (56/92): src/TravelingSalesman.Core/Tour.cs
+Processing (57/92): src/TravelingSalesman.Core/TourMath.cs
+Processing (58/92): src/TravelingSalesman.Core/TravelingSalesman.Core.csproj
+Processing (59/92): src/TravelingSalesman.Core/TspProblem.cs
+Processing (60/92): tests/TravelingSalesman.Cli.Tests/CliResult.cs
+Processing (61/92): tests/TravelingSalesman.Cli.Tests/CliRunner.cs
+Processing (62/92): tests/TravelingSalesman.Cli.Tests/CommandTests.cs
+Processing (63/92): tests/TravelingSalesman.Cli.Tests/ExecuteTests.cs
+Processing (64/92): tests/TravelingSalesman.Cli.Tests/RenderingTests.cs
+Processing (65/92): tests/TravelingSalesman.Cli.Tests/TravelingSalesman.Cli.Tests.csproj
+Processing (66/92): tests/TravelingSalesman.Core.Tests/BenchmarkRunnerTests.cs
+Processing (67/92): tests/TravelingSalesman.Core.Tests/CityGeneratorTests.cs
+Processing (68/92): tests/TravelingSalesman.Core.Tests/CityTests.cs
+Processing (69/92): tests/TravelingSalesman.Core.Tests/DistanceMatrixTests.cs
+Processing (70/92): tests/TravelingSalesman.Core.Tests/RecordingProgress.cs
+Processing (71/92): tests/TravelingSalesman.Core.Tests/SolverBehaviorTests.cs
+Processing (72/92): tests/TravelingSalesman.Core.Tests/SolverCatalogTests.cs
+Processing (73/92): tests/TravelingSalesman.Core.Tests/SolverContractTests.cs
+Processing (74/92): tests/TravelingSalesman.Core.Tests/SolverOptionsTests.cs
+Processing (75/92): tests/TravelingSalesman.Core.Tests/SteppingTimeProvider.cs
+Processing (76/92): tests/TravelingSalesman.Core.Tests/TestProblems.cs
+Processing (77/92): tests/TravelingSalesman.Core.Tests/TourMathTests.cs
+Processing (78/92): tests/TravelingSalesman.Core.Tests/TourTests.cs
+Processing (79/92): tests/TravelingSalesman.Core.Tests/TravelingSalesman.Core.Tests.csproj
+Processing (80/92): tests/TravelingSalesman.Core.Tests/TspProblemTests.cs
+Processing (81/92): tests/TravelingSalesman.Specs/Drivers/SolverWorld.cs
+Processing (82/92): tests/TravelingSalesman.Specs/Features/Benchmarking.feature
+Processing (83/92): tests/TravelingSalesman.Specs/Features/Cities.feature
+Processing (84/92): tests/TravelingSalesman.Specs/Features/DataGeneration.feature
+Processing (85/92): tests/TravelingSalesman.Specs/Features/Solvers.feature
+Processing (86/92): tests/TravelingSalesman.Specs/StepDefinitions/BenchmarkSteps.cs
+Processing (87/92): tests/TravelingSalesman.Specs/StepDefinitions/CitySteps.cs
+Processing (88/92): tests/TravelingSalesman.Specs/StepDefinitions/GenerationSteps.cs
+Processing (89/92): tests/TravelingSalesman.Specs/StepDefinitions/SolverSteps.cs
+Processing (90/92): tests/TravelingSalesman.Specs/TravelingSalesman.Specs.csproj
+Processing (91/92): tests/TravelingSalesman.Specs/reqnroll.json
+Processing (92/92): tsp.slnx
+
+Export completed successfully!
+Output file: /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
+Total source size: 0.13 MB across 92 files
+==> Summary
+  lint          1s
+  build         1s
+  test          3s
+  smoke        10s
+  run           0s
+  publish       4s
+  container    26s
+  export        1s
+All steps completed successfully
