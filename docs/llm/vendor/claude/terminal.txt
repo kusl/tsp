@@ -4,15 +4,11 @@ shellcheck passed
 ==> [build]
 ==> Restoring /home/kushal/src/dotnet/tsp/tsp.slnx
   Determining projects to restore...
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 740 ms).
-  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Specs/TravelingSalesman.Specs.csproj (in 744 ms).
-  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Core.Tests/TravelingSalesman.Core.Tests.csproj (in 744 ms).
-  Restored /home/kushal/src/dotnet/tsp/tests/TravelingSalesman.Cli.Tests/TravelingSalesman.Cli.Tests.csproj (in 744 ms).
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 8.63 sec).
-==> Building Release (version 2026.12.2.260)
+  All projects are up-to-date for restore.
+==> Building Release (version 2026.12.2.261)
   TravelingSalesman.Core -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
-  TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli/release/tsp.dll
   TravelingSalesman.Core.Tests -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll
+  TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli/release/tsp.dll
   TravelingSalesman.Specs -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll
   TravelingSalesman.Cli.Tests -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll
 
@@ -20,33 +16,33 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.56
+Time Elapsed 00:00:01.88
 ==> [test]
 ==> Testing Release (run timeout 10m)
 Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64)
-Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64)
 Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64)
+Running tests from /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64)
 -> Loading plugin /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/Reqnroll.xUnit3.ReqnrollPlugin.dll
 -> Loading plugin /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll
 -> Using reqnroll.json
-/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (816ms)
-/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (923ms)
-/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 078ms)
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (860ms)
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (958ms)
+/home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 131ms)
 Merging compatible artifacts produced by different test applications...
 
   Out of process file artifacts produced:
-    - /home/kushal/src/dotnet/tsp/artifacts/test-results/merged/merged-1a470f153555b7a9df5dab9dcee8e61f.cobertura.xml
+    - /home/kushal/src/dotnet/tsp/artifacts/test-results/merged/merged-991257f8b3ea9e0963d8f074664c79e5.cobertura.xml
 
 Test run summary: Passed!
-  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (923ms)
-  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (816ms)
-  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 078ms)
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core.Tests/release/TravelingSalesman.Core.Tests.dll (net11.0|x64) passed [+123/x0/?0] (958ms)
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Specs/release/TravelingSalesman.Specs.dll (net11.0|x64) passed [+19/x0/?0] (1s 131ms)
+  /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli.Tests/release/TravelingSalesman.Cli.Tests.dll (net11.0|x64) passed [+34/x0/?0] (860ms)
 
   total: 176
   failed: 0
   succeeded: 176
   skipped: 0
-  duration: 2s 175ms
+  duration: 2s 169ms
 Test results and coverage: /home/kushal/src/dotnet/tsp/artifacts/test-results
 ==> [smoke]
 ==> Smoke testing the CLI
@@ -71,17 +67,17 @@ Benchmark of 4 algorithms on 25 cities
 
 Rank  Algorithm                  Distance   vs best   Time (ms)
 ---------------------------------------------------------------
-1     Simulated Annealing          397.30    0.00 %        33.8
-2     2-Opt                        413.20    4.00 %         0.5
-3     Genetic Algorithm            414.67    4.37 %         9.7
-4     Nearest Neighbor             429.83    8.19 %         1.2
+1     Simulated Annealing          397.30    0.00 %        34.9
+2     2-Opt                        413.20    4.00 %         0.6
+3     Genetic Algorithm            414.67    4.37 %        11.2
+4     Nearest Neighbor             429.83    8.19 %         1.5
 
 Best: Simulated Annealing (397.30)
 ==> [publish]
-==> Publishing Native AOT binary for linux-x64 (version 2026.12.2.260)
+==> Publishing Native AOT binary for linux-x64 (version 2026.12.2.261)
   Determining projects to restore...
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 28 ms).
-  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 29 ms).
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 263 ms).
+  Restored /home/kushal/src/dotnet/tsp/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 263 ms).
   TravelingSalesman.Core -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
   TravelingSalesman.Cli -> /home/kushal/src/dotnet/tsp/artifacts/bin/TravelingSalesman.Cli/release_linux-x64/tsp.dll
   Generating native code
@@ -104,47 +100,55 @@ Created /home/kushal/src/dotnet/tsp/artifacts/release/tsp-linux-x64 (3.3M)
   ok    tsp  (rejected)
 All smoke checks passed
 ==> [container]
-==> Building localhost/tsp:dev with podman (version 2026.12.2.260)
+==> Building localhost/tsp:dev with podman (version 2026.12.2.261)
 [1/2] STEP 1/10: FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot AS build
 [1/2] STEP 2/10: ARG TARGETARCH
+--> Using cache 24dd84f19f73e90e41c6fb701de81f1eef30007fe0df507a5dbc53cf5f6f96d1
 --> 24dd84f19f73
 [1/2] STEP 3/10: ARG VERSION=3.0.0
+--> Using cache 49f268dd2ee4af8e648bd27b1c9c6de7cb4127a6dd899744172f865337914630
 --> 49f268dd2ee4
 [1/2] STEP 4/10: WORKDIR /source
+--> Using cache ee3a79b30eda152bb1b61bcf6e06325d87858b41fcc1013fc192e4454ed036e3
 --> ee3a79b30eda
 [1/2] STEP 5/10: COPY global.json .editorconfig Directory.Build.props Directory.Packages.props ./
+--> Using cache fd7640f93d6716c93adbf0d267ba6a821d9c616e88977a9e1950780a6696c69b
 --> fd7640f93d67
 [1/2] STEP 6/10: COPY src/TravelingSalesman.Core/TravelingSalesman.Core.csproj src/TravelingSalesman.Core/
+--> Using cache 2dacfa961ffee939baaaf2e9f4a71c66956b88064749c64438f86954063b6570
 --> 2dacfa961ffe
 [1/2] STEP 7/10: COPY src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj src/TravelingSalesman.Cli/
+--> Using cache b7ebb06e62a416d21b02077c80926c5f9b34d1d336c02bbf289039cac83faad3
 --> b7ebb06e62a4
 [1/2] STEP 8/10: RUN case "${TARGETARCH:-amd64}" in arm64) rid=linux-arm64 ;; *) rid=linux-x64 ;; esac     && echo "$rid" > /tmp/rid     && dotnet restore src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj --runtime "$rid"
   Determining projects to restore...
-  Restored /source/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 3.94 sec).
-  Restored /source/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 3.94 sec).
---> eb548f734920
+  Restored /source/src/TravelingSalesman.Core/TravelingSalesman.Core.csproj (in 3.48 sec).
+  Restored /source/src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj (in 4.4 sec).
+--> c550bff7c3a6
 [1/2] STEP 9/10: COPY src/ src/
---> 2acdc93ec9b8
+--> 1e79e8108831
 [1/2] STEP 10/10: RUN dotnet publish src/TravelingSalesman.Cli/TravelingSalesman.Cli.csproj         --configuration Release         --runtime "$(cat /tmp/rid)"         --no-restore         --output /app         -p:Version="${VERSION}"
   TravelingSalesman.Core -> /source/artifacts/bin/TravelingSalesman.Core/release/TravelingSalesman.Core.dll
   TravelingSalesman.Cli -> /source/artifacts/bin/TravelingSalesman.Cli/release_linux-x64/tsp.dll
   Generating native code
   TravelingSalesman.Cli -> /app/
---> 8fe8ce1659c3
+--> 04f8933b78f6
 [2/2] STEP 1/6: FROM mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled AS final
 [2/2] STEP 2/6: LABEL org.opencontainers.image.title="tsp"       org.opencontainers.image.description="Traveling Salesman Problem solver"       org.opencontainers.image.source="https://github.com/kusl/tsp"
+--> Using cache dc211147639549aa9966974a5e7b6f9f9a33b674879b1b36d32ebd25e5204511
 --> dc2111476395
 [2/2] STEP 3/6: WORKDIR /app
+--> Using cache 400a5b83df4e8cc36eb9b2ece7277cb264b6318a18eec8b1ec03b87556198ce2
 --> 400a5b83df4e
 [2/2] STEP 4/6: COPY --from=build /app/tsp ./tsp
---> 036d087a2006
+--> 213e90d6fcb4
 [2/2] STEP 5/6: USER $APP_UID
---> 3e3b03f4aed0
+--> 7f1bb9eb6687
 [2/2] STEP 6/6: ENTRYPOINT ["/app/tsp"]
 [2/2] COMMIT localhost/tsp:dev
---> 177f0b8ae83f
+--> f2fa6f97b55b
 Successfully tagged localhost/tsp:dev
-177f0b8ae83f52f0a609ecff0cd062302993bf3c577caffabec735e357604f30
+f2fa6f97b55b087bf66cd44565842de5a860ac40b521090870bd642ed554336f
 ==> Smoke testing the CLI
   ok    tsp --version
   ok    tsp --help
@@ -264,14 +268,14 @@ Export completed successfully!
 Output file: /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
 Total source size: 0.13 MB across 92 files
 ==> Summary
-  lint          0s
-  build        13s
-  test          2s
-  smoke         9s
-  run           1s
+  lint          1s
+  build         2s
+  test          3s
+  smoke        10s
+  run           0s
   publish       4s
-  container    39s
-  export        1s
+  container    21s
+  export        2s
 All steps completed successfully
 
 
@@ -294,38 +298,11 @@ All steps completed successfully
 
 
 
+kushal@fedora:~/src/bash$ cd ~/src/dotnet/tsp/; time bash scripts/ci.sh > docs/llm/vendor/claude/terminal.txt; time dotnet --info; time dotnet list package; dotnet list package --outdated;
 
-
-
-
-kushal@fedora:~/src/dotnet/tsp$ cd ~/src/dotnet/tsp/; time bash scripts/ci.sh > docs/llm/vendor/claude/terminal.txt; time dotnet --info; time dotnet list package; dotnet list package --outdated;
-Trying to pull mcr.microsoft.com/dotnet/sdk:11.0-resolute-aot...
-Getting image source signatures
-Copying blob eb405045e20e done   | 
-Copying blob c2866c24f12f done   | 
-Copying blob f163a68800d6 done   | 
-Copying blob 07873f573b71 skipped: already exists  
-Copying blob 6eaece6971a1 done   | 
-Copying blob 061e132f6062 skipped: already exists  
-Copying blob 84b454e911f2 done   | 
-Copying blob fbe61974f876 done   | 
-Copying blob a38b4852f8fe done   | 
-Copying blob 95f24d2ed658 done   | 
-Copying blob e1f5c2d3b056 done   | 
-Copying blob 8323e32e2f7a done   | 
-Copying blob b5f674116140 done   | 
-Copying config 104486a235 done   | 
-Writing manifest to image destination
-Trying to pull mcr.microsoft.com/dotnet/runtime-deps:11.0-resolute-chiseled...
-Getting image source signatures
-Copying blob eaf5283c1b91 skipped: already exists  
-Copying blob a958758d8063 done   | 
-Copying config 9decd0ea9c done   | 
-Writing manifest to image destination
-
-real	1m9.718s
-user	0m37.703s
-sys	0m11.082s
+real	0m42.754s
+user	0m30.215s
+sys	0m9.144s
 .NET SDK:
  Version:           11.0.100
  Commit:            297acf930f
@@ -378,12 +355,12 @@ Learn more:
 Download .NET:
   https://aka.ms/dotnet/download
 
-real	0m0.022s
-user	0m0.011s
-sys	0m0.010s
-Restore complete (0.2s)
+real	0m0.034s
+user	0m0.014s
+sys	0m0.013s
+Restore complete (0.1s)
 
-Build succeeded in 0.2s
+Build succeeded in 0.1s
 Project 'TravelingSalesman.Cli' has the following package references
    [net11.0]: 
    Top-level Package                     Requested    Resolved
@@ -417,9 +394,9 @@ Project 'TravelingSalesman.Specs' has the following package references
 
 (A) : Auto-referenced package.
 
-real	0m1.385s
-user	0m1.163s
-sys	0m0.319s
+real	0m1.255s
+user	0m0.926s
+sys	0m0.317s
 Restore complete (0.1s)
 
 Build succeeded in 0.1s
@@ -429,7 +406,20 @@ The following sources were used:
 
 The given project `TravelingSalesman.Cli` has no updates given the current sources.
 The given project `TravelingSalesman.Core` has no updates given the current sources.
-The given project `TravelingSalesman.Cli.Tests` has no updates given the current sources.
-The given project `TravelingSalesman.Core.Tests` has no updates given the current sources.
-The given project `TravelingSalesman.Specs` has no updates given the current sources.
+Project `TravelingSalesman.Cli.Tests` has the following updates to its packages
+   [net11.0]: 
+   Top-level Package      Requested   Resolved   Latest
+   > xunit.v3             4.0.3       4.0.3      4.0.4 
+
+Project `TravelingSalesman.Core.Tests` has the following updates to its packages
+   [net11.0]: 
+   Top-level Package      Requested   Resolved   Latest
+   > xunit.v3             4.0.3       4.0.3      4.0.4 
+
+Project `TravelingSalesman.Specs` has the following updates to its packages
+   [net11.0]: 
+   Top-level Package      Requested   Resolved   Latest
+   > xunit.v3             4.0.3       4.0.3      4.0.4 
+
 kushal@fedora:~/src/dotnet/tsp$ 
+
