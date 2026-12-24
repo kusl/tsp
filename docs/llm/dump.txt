@@ -1,12 +1,12 @@
 ===============================================================================
 PROJECT EXPORT
-Generated (UTC): 2026-12-24 12:06:06
+Generated (UTC): 2026-12-24 13:00:23
 Project Path:    /home/kushal/src/dotnet/tsp
-Git Commit:      49df617a6353e164af7b857a613cb1309fdd22fc
+Git Commit:      aa091fcdc1cefb2d5b0b73016aaa852748a8f9e4
 Git Branch:      master
 Git Dirty:       yes (uncommitted changes are included below)
 .NET SDK:        11.0.100
-Files Exported:  92
+Files Exported:  93
 ===============================================================================
 
 DIRECTORY STRUCTURE (exported files only):
@@ -60,6 +60,7 @@ DIRECTORY STRUCTURE (exported files only):
                 TourFormatting.cs
             TravelingSalesman.Cli.csproj
         TravelingSalesman.Core/
+            ArgumentGuards.cs
             Benchmarking/
                 BenchmarkResult.cs
                 BenchmarkRunner.cs
@@ -304,10 +305,10 @@ jobs:
 
 ================================================================================
 FILE:     .github/workflows/release.yml
-SIZE:     2.32 KB (2378 bytes)
-LINES:    94
-SHA256:   5ba6cbc4fdbc8965ff71abb1004313a507531c204b81e835548665b6e9f3b69a
-MODIFIED: 2026-12-02 13:57:54 (UTC)
+SIZE:     3.15 KB (3221 bytes)
+LINES:    120
+SHA256:   f7cb84b71a4392b2ae1bfd670684fa420b4fb9047fdbbc86fe9d8b83d734d7a1
+MODIFIED: 2026-12-24 12:40:55 (UTC)
 ================================================================================
 
 name: Release
@@ -315,7 +316,15 @@ name: Release
 on:
   push:
     branches: [master]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
   workflow_dispatch:
+    inputs:
+      skip_macos:
+        description: Release without macOS binaries because no macOS runner is available
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -347,17 +356,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         include:
           - rid: linux-x64
             os: ubuntu-latest
           - rid: linux-arm64
             os: ubuntu-24.04-arm
-          - rid: osx-arm64
-            os: macos-latest
-          - rid: osx-x64
-            os: macos-latest
           - rid: win-x64
             os: windows-latest
     steps:
@@ -375,9 +380,31 @@ jobs:
           path: artifacts/release/tsp-*
           if-no-files-found: error
 
+  publish-macos:
+    name: Publish macOS
+    needs: verify
+    if: ${{ !inputs.skip_macos }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: bash scripts/publish.sh osx-arm64
+      - run: bash scripts/publish.sh osx-x64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tsp-osx
+          path: artifacts/release/tsp-*
+          if-no-files-found: error
+
   release:
     name: GitHub release
-    needs: publish
+    needs: [publish, publish-macos]
+    if: ${{ !cancelled() && needs.publish.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.publish-macos.result) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -545,10 +572,10 @@ MODIFIED: 2026-12-24 12:04:34 (UTC)
 
 ================================================================================
 FILE:     README.md
-SIZE:     6.75 KB (6915 bytes)
-LINES:    131
-SHA256:   714da9b07b7853ed00f1cf50996d18cd96b8610162b4fdfc38d8e89834d8e713
-MODIFIED: 2026-12-02 13:58:43 (UTC)
+SIZE:     7.62 KB (7804 bytes)
+LINES:    153
+SHA256:   214fb17494945680b7a1198ec7cedca598a24f5235bc882cccb5af893def48af
+MODIFIED: 2026-12-24 12:41:25 (UTC)
 ================================================================================
 
 # tsp
@@ -570,7 +597,14 @@ curl -fsSL https://raw.githubusercontent.com/kusl/tsp/master/scripts/install.sh 
 kusl-tsp benchmark --cities 30 --seed 42
 ```
 
-The installer verifies the binary against the release `SHA256SUMS`, installs it to `/opt/kusl-tsp/tsp` and links it as `/usr/local/bin/kusl-tsp`. Binaries for Linux, macOS and Windows are attached to every [release](https://github.com/kusl/tsp/releases/latest).
+The installer verifies the binary against the release `SHA256SUMS`, installs it to `/opt/kusl-tsp/tsp` and links it as `/usr/local/bin/kusl-tsp`. To install without root, choose your own locations:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kusl/tsp/master/scripts/install.sh \
+    | TSP_INSTALL_DIR="$HOME/.local/share/kusl-tsp" TSP_LINK_PATH="$HOME/.local/bin/kusl-tsp" bash
+```
+
+Binaries for Linux, macOS and Windows are attached to the [releases](https://github.com/kusl/tsp/releases).
 
 Or run it in a container with Podman:
 
@@ -601,6 +635,8 @@ Running `tsp` (or the container image) without a command prints the help and exi
 | `--route` | off | Print the whole route instead of the first ten stops |
 | `--plot` | off | Draw the route as an ASCII plot |
 
+Pattern and algorithm names are case-insensitive.
+
 Example:
 
 ```text
@@ -609,15 +645,15 @@ Benchmark of 4 algorithms on 25 cities
 
 Rank  Algorithm                  Distance   vs best   Time (ms)
 ---------------------------------------------------------------
-1     Simulated Annealing          402.13    0.00 %        41.7
-2     Genetic Algorithm            402.13    0.00 %        35.2
-3     2-Opt                        419.66    4.36 %         0.3
-4     Nearest Neighbor             478.25   18.93 %         0.1
+1     Simulated Annealing          397.30    0.00 %        33.2
+2     2-Opt                        413.20    4.00 %         0.5
+3     Genetic Algorithm            414.67    4.37 %         9.9
+4     Nearest Neighbor             429.83    8.19 %         1.3
 
-Best: Simulated Annealing (402.13)
+Best: Simulated Annealing (397.30)
 ```
 
-The numbers above are illustrative; exact values depend on the seed.
+Times depend on the machine.
 
 ## Algorithms
 
@@ -657,6 +693,19 @@ time bash scripts/ci.sh
 
 The GitHub workflows only call these scripts, so a green local `ci.sh` means a green CI.
 
+## Releases
+
+Every push to `master` that changes more than documentation is built, tested and published as a GitHub release. Both macOS binaries are built on one runner.
+
+A release waits until GitHub provides a runner for every platform. If no macOS runner is available, cancel the waiting run, because releases run one at a time, and start one without macOS binaries:
+
+```bash
+gh run cancel <run-id>
+gh workflow run release.yml --field skip_macos=true
+```
+
+The same option is under **Actions > Release > Run workflow**. Running the workflow again without it on the same commit adds the macOS binaries to that release.
+
 ## Layout
 
 ```text
@@ -674,7 +723,7 @@ Design notes:
 - Solvers work on index permutations over a precomputed `DistanceMatrix`, report progress through `IProgress<SolverProgress>` and keep no state between calls.
 - `Tour` and `TspProblem` validate their input and are immutable.
 - Time is measured through `TimeProvider`, so benchmarks are testable.
-- Options are validated records using `field` accessors. Formatting uses extension members.
+- Options are validated records using `field` accessors. Formatting and argument guards use extension members.
 - The build uses `tsp.slnx`, central package management, `UseArtifactsOutput`, `TreatWarningsAsErrors` and the latest .NET 11 analyzers. `global.json` pins the .NET 11 SDK band and opts `dotnet test` into Microsoft Testing Platform.
 
 ## License
@@ -1256,10 +1305,10 @@ log "$CYAN" "Total source size: ${TOTAL_MB} MB across ${FILE_COUNT} files"
 
 ================================================================================
 FILE:     scripts/install.sh
-SIZE:     1.60 KB (1640 bytes)
-LINES:    46
-SHA256:   32c9f92551961f7579e1b5698801b5fbab11fb8887003dd4b8bdb451f8b7df75
-MODIFIED: 2026-11-04 14:01:38 (UTC)
+SIZE:     1.95 KB (1998 bytes)
+LINES:    59
+SHA256:   05c9f2eeae505a2a34d93c918037a9ec10b3db25319c4bbe5f0565abc3d203b5
+MODIFIED: 2026-12-24 12:41:12 (UTC)
 ================================================================================
 
 #!/usr/bin/env bash
@@ -1268,8 +1317,18 @@ set -euo pipefail
 repository="${TSP_REPOSITORY:-kusl/tsp}"
 install_dir="${TSP_INSTALL_DIR:-/opt/kusl-tsp}"
 link_path="${TSP_LINK_PATH:-/usr/local/bin/kusl-tsp}"
+link_dir="$(dirname "$link_path")"
 
 die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+warn() { printf 'warning: %s\n' "$*" >&2; }
+
+can_write() {
+    local path="$1"
+    while [ ! -e "$path" ]; do
+        path="$(dirname "$path")"
+    done
+    [ -w "$path" ]
+}
 
 [ "$(uname -s)" = Linux ] || die "this installer supports Linux only"
 case "$(uname -m)" in
@@ -1282,7 +1341,7 @@ for command in curl sha256sum install; do
     command -v "$command" >/dev/null 2>&1 || die "required command not found: $command"
 done
 
-[ -w "$(dirname "$install_dir")" ] || [ "$(id -u)" -eq 0 ] || die "run as root (sudo) or set TSP_INSTALL_DIR to a writable location"
+can_write "$install_dir" || die "cannot write to $install_dir; run as root (sudo) or set TSP_INSTALL_DIR to a writable location"
 
 base_url="https://github.com/$repository/releases/latest/download"
 work_dir="$(mktemp -d)"
@@ -1299,15 +1358,18 @@ if [ -f "$install_dir" ]; then
 fi
 install -d "$install_dir"
 install -m 0755 "$work_dir/tsp-$rid" "$install_dir/tsp"
+launcher="$install_dir/tsp"
 
-if [ -d "$(dirname "$link_path")" ]; then
+if can_write "$link_dir"; then
+    mkdir -p "$link_dir"
     ln -sfn "$install_dir/tsp" "$link_path"
+    launcher="$(basename "$link_path")"
+else
+    warn "cannot write to $link_dir, so no link was created; set TSP_LINK_PATH to a writable location to create one"
 fi
 
 printf 'Installed %s (%s)\n' "$install_dir/tsp" "$("$install_dir/tsp" --version)"
-if [ -L "$link_path" ]; then
-    printf 'Run it with: %s --help\n' "$(basename "$link_path")"
-fi
+printf 'Run it with: %s --help\n' "$launcher"
 
 
 ================================================================================
@@ -1621,10 +1683,10 @@ tsp_version
 
 ================================================================================
 FILE:     src/TravelingSalesman.Cli/CliApplication.cs
-SIZE:     1.27 KB (1304 bytes)
-LINES:    37
-SHA256:   1f1f1513f0a70bdd9765a94cdff416eee63296833cba9fa95e7acfcf79f5dfbf
-MODIFIED: 2026-11-04 13:52:13 (UTC)
+SIZE:     1.38 KB (1417 bytes)
+LINES:    40
+SHA256:   9dfcba28d0f2a452e6f807f879927cb9a22aac2970fab7c4c2ce82b1b2261410
+MODIFIED: 2026-12-24 12:33:01 (UTC)
 ================================================================================
 
 using System.CommandLine;
@@ -1650,17 +1712,20 @@ internal static class CliApplication
         return root;
     }
 
-    public static Task<int> Execute(ConsoleRenderer renderer, Action action, CancellationToken cancellationToken)
+    public static async Task<int> ExecuteAsync(TextWriter error, Action action, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(error);
+        ArgumentNullException.ThrowIfNull(action);
+
         try
         {
-            action();
-            return Task.FromResult(ExitCodes.Success);
+            await Task.Run(action, cancellationToken);
+            return ExitCodes.Success;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            renderer.Cancelled();
-            return Task.FromResult(ExitCodes.Cancelled);
+            error.WriteLine("Cancelled.");
+            return ExitCodes.Cancelled;
         }
     }
 }
@@ -1695,10 +1760,10 @@ internal static class AlgorithmsCommand
 
 ================================================================================
 FILE:     src/TravelingSalesman.Cli/Commands/BenchmarkCommand.cs
-SIZE:     1.74 KB (1778 bytes)
+SIZE:     1.82 KB (1860 bytes)
 LINES:    44
-SHA256:   b1c3cc88606f0f013194643ecc9b1094f4ccd670801e187207b5869f19261b6c
-MODIFIED: 2026-11-04 14:17:39 (UTC)
+SHA256:   97740d75caeda77e2151e4641438bd933a038e920e5e2dfdc4010c5ce361669b
+MODIFIED: 2026-12-24 12:33:01 (UTC)
 ================================================================================
 
 using System.CommandLine;
@@ -1723,19 +1788,19 @@ internal static class BenchmarkCommand
             AllowMultipleArgumentsPerToken = true,
             DefaultValueFactory = static _ => [.. SolverCatalog.Keys],
         };
-        algorithms.AcceptOnlyFromAmong([.. SolverCatalog.Keys]);
+        algorithms.AcceptOnlyFromAmong(StringComparer.OrdinalIgnoreCase, [.. SolverCatalog.Keys]);
 
         var command = new Command("benchmark", "Generate a problem and compare algorithms on it.");
         problemOptions.AddTo(command);
         command.Options.Add(algorithms);
 
-        command.SetAction((parseResult, cancellationToken) => CliApplication.Execute(renderer, () =>
+        command.SetAction((parseResult, cancellationToken) => CliApplication.ExecuteAsync(parseResult.InvocationConfiguration.Error, () =>
         {
             var problem = problemOptions.CreateProblem(parseResult);
             var seed = parseResult.GetValue(problemOptions.Seed);
             var keys = parseResult.GetValue(algorithms) is { Length: > 0 } selected ? selected : [.. SolverCatalog.Keys];
             var solvers = keys
-                .Distinct(StringComparer.Ordinal)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
                 .Select(key => SolverCatalog.Find(key).Create(problem.Count, seed));
 
             var results = new BenchmarkRunner(timeProvider).Run(problem, solvers, cancellationToken);
@@ -1749,10 +1814,10 @@ internal static class BenchmarkCommand
 
 ================================================================================
 FILE:     src/TravelingSalesman.Cli/Commands/SolveCommand.cs
-SIZE:     1.98 KB (2024 bytes)
+SIZE:     2.05 KB (2096 bytes)
 LINES:    54
-SHA256:   94bc99bcdb6710e798fe12b63678d01b91af41e5fb2c4adba5cf5709b044148a
-MODIFIED: 2026-11-04 13:53:33 (UTC)
+SHA256:   8ac6dcb380af3cb8ca82fb748a0dd713f377deb7637039bda4f7ee8d3202200e
+MODIFIED: 2026-12-24 12:33:01 (UTC)
 ================================================================================
 
 using System.CommandLine;
@@ -1775,7 +1840,7 @@ internal static class SolveCommand
             Description = "Algorithm used to solve the problem.",
             DefaultValueFactory = static _ => SolverCatalog.TwoOpt.Key,
         };
-        algorithm.AcceptOnlyFromAmong([.. SolverCatalog.Keys]);
+        algorithm.AcceptOnlyFromAmong(StringComparer.OrdinalIgnoreCase, [.. SolverCatalog.Keys]);
 
         var route = new Option<bool>("--route")
         {
@@ -1793,7 +1858,7 @@ internal static class SolveCommand
         command.Options.Add(route);
         command.Options.Add(plot);
 
-        command.SetAction((parseResult, cancellationToken) => CliApplication.Execute(renderer, () =>
+        command.SetAction((parseResult, cancellationToken) => CliApplication.ExecuteAsync(parseResult.InvocationConfiguration.Error, () =>
         {
             var problem = problemOptions.CreateProblem(parseResult);
             var descriptor = SolverCatalog.Find(parseResult.GetValue(algorithm) ?? SolverCatalog.TwoOpt.Key);
@@ -1830,10 +1895,10 @@ internal static class ExitCodes
 
 ================================================================================
 FILE:     src/TravelingSalesman.Cli/ProblemOptions.cs
-SIZE:     2.35 KB (2406 bytes)
-LINES:    69
-SHA256:   2aedc76900d9f176a1d2899a6e30b58ad3866c0461ebfc6ea42e722257086aba
-MODIFIED: 2026-11-04 13:52:44 (UTC)
+SIZE:     2.14 KB (2190 bytes)
+LINES:    64
+SHA256:   5588a40465b6f1c254e6cfdce77922222f2bd9304eac31f3be5e15926c3a42d0
+MODIFIED: 2026-12-24 12:33:01 (UTC)
 ================================================================================
 
 using System.CommandLine;
@@ -1861,19 +1926,14 @@ internal sealed class ProblemOptions
             }
         });
 
-        Pattern.Validators.Add(static result =>
-        {
-            if (SingleToken(result) is { } token
-                && (!Enum.TryParse<CityPattern>(token, ignoreCase: true, out var pattern) || !Enum.IsDefined(pattern) || char.IsAsciiDigit(token[0])))
-            {
-                result.AddError($"--pattern must be one of: {string.Join(", ", Enum.GetNames<CityPattern>()).ToLowerInvariant()}.");
-            }
-        });
+        Pattern.AcceptOnlyFromAmong(
+            StringComparer.OrdinalIgnoreCase,
+            [.. Enum.GetNames<CityPattern>().Select(static name => name.ToLowerInvariant())]);
     }
 
     public Option<int> Cities { get; } = new("--cities", "-n")
     {
-        Description = "Number of cities to generate.",
+        Description = $"Number of cities to generate, {MinimumCities} to {MaximumCities}.",
         DefaultValueFactory = static _ => DefaultCities,
     };
 
@@ -2021,10 +2081,10 @@ internal static class AsciiPlot
 
 ================================================================================
 FILE:     src/TravelingSalesman.Cli/Rendering/ConsoleRenderer.cs
-SIZE:     2.54 KB (2598 bytes)
-LINES:    76
-SHA256:   62d15ef5b963069d06dec2e7d0383aec8c4b425b29a0862ea86cc02eae9cab73
-MODIFIED: 2026-11-04 13:53:08 (UTC)
+SIZE:     2.47 KB (2533 bytes)
+LINES:    74
+SHA256:   ace6bb8d2fabad5a2350584ab34fb115b1cf274f2b3d5c81881c7818b66015c8
+MODIFIED: 2026-12-24 12:33:01 (UTC)
 ================================================================================
 
 using System.Globalization;
@@ -2099,8 +2159,6 @@ internal sealed class ConsoleRenderer(TextWriter output)
         }
     }
 
-    public void Cancelled() => _output.WriteLine("Cancelled.");
-
     private void Line(FormattableString text) => _output.WriteLine(text.ToString(CultureInfo.InvariantCulture));
 }
 
@@ -2167,6 +2225,33 @@ MODIFIED: 2026-11-04 13:52:13 (UTC)
     <InternalsVisibleTo Include="TravelingSalesman.Cli.Tests" />
   </ItemGroup>
 </Project>
+
+
+================================================================================
+FILE:     src/TravelingSalesman.Core/ArgumentGuards.cs
+SIZE:     0.48 KB (488 bytes)
+LINES:    17
+SHA256:   87b7859c5ff9555c41debbead2f825cdcc4697f48ab7a49e715c36fd62788488
+MODIFIED: 2026-12-24 12:32:50 (UTC)
+================================================================================
+
+using System.Runtime.CompilerServices;
+
+namespace TravelingSalesman.Core;
+
+internal static class ArgumentGuards
+{
+    extension(ArgumentOutOfRangeException)
+    {
+        public static void ThrowIfNotFinite(double value, [CallerArgumentExpression(nameof(value))] string? paramName = null)
+        {
+            if (!double.IsFinite(value))
+            {
+                throw new ArgumentOutOfRangeException(paramName, value, "The value must be finite.");
+            }
+        }
+    }
+}
 
 
 ================================================================================
@@ -2255,10 +2340,10 @@ public sealed record City(string Name, double X, double Y)
 
 ================================================================================
 FILE:     src/TravelingSalesman.Core/CityGenerator.cs
-SIZE:     2.79 KB (2856 bytes)
-LINES:    76
-SHA256:   1498cc9214a2214b9bf4877509b3002849507ee5ff17dbddf672d6675fe73415
-MODIFIED: 2026-11-04 13:51:49 (UTC)
+SIZE:     3.16 KB (3239 bytes)
+LINES:    82
+SHA256:   6c3390ff18880bfdf13439d415f485682c3d4dc25544c0bc1c7602e26fa07b4e
+MODIFIED: 2026-12-24 12:32:50 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core;
@@ -2278,6 +2363,8 @@ public static class CityGenerator
     public static IReadOnlyList<City> Scattered(int count, int? seed = null, double width = DefaultSize, double height = DefaultSize)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(width);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(height);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
 
@@ -2294,6 +2381,9 @@ public static class CityGenerator
     public static IReadOnlyList<City> Circle(int count, double radius = DefaultSize / 2, double centerX = DefaultSize / 2, double centerY = DefaultSize / 2)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(radius);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(centerX);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(centerY);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(radius);
 
         var cities = new City[count];
@@ -2318,9 +2408,10 @@ public static class CityGenerator
     {
         ArgumentOutOfRangeException.ThrowIfNegative(rows);
         ArgumentOutOfRangeException.ThrowIfNegative(columns);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(spacing);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(spacing);
 
-        var cities = new City[rows * columns];
+        var cities = new City[checked(rows * columns)];
         for (var row = 0; row < rows; row++)
         {
             for (var column = 0; column < columns; column++)
@@ -2359,10 +2450,10 @@ public enum CityPattern
 
 ================================================================================
 FILE:     src/TravelingSalesman.Core/DistanceMatrix.cs
-SIZE:     1.14 KB (1169 bytes)
-LINES:    44
-SHA256:   1e52058366f22535094107a63eb10702de3cc6516b64687145a2adada2963793
-MODIFIED: 2026-11-04 13:50:10 (UTC)
+SIZE:     1.49 KB (1526 bytes)
+LINES:    51
+SHA256:   bbd2800c485e13a17238942c05865c9f0fdb863b5e18b626a6655fc577032537
+MODIFIED: 2026-12-24 12:32:50 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core;
@@ -2398,9 +2489,16 @@ public sealed class DistanceMatrix
 
         for (var i = 0; i < size; i++)
         {
+            var from = cities[i] ?? throw new ArgumentException("Cities must not contain null entries.", nameof(cities));
+
             for (var j = i + 1; j < size; j++)
             {
-                var distance = cities[i].DistanceTo(cities[j]);
+                var distance = from.DistanceTo(cities[j]);
+                if (!double.IsFinite(distance))
+                {
+                    throw new ArgumentException($"The distance between '{from.Name}' and '{cities[j].Name}' is too large to represent.", nameof(cities));
+                }
+
                 values[(i * size) + j] = distance;
                 values[(j * size) + i] = distance;
             }
@@ -2413,10 +2511,10 @@ public sealed class DistanceMatrix
 
 ================================================================================
 FILE:     src/TravelingSalesman.Core/Solvers/GeneticAlgorithmOptions.cs
-SIZE:     1.64 KB (1676 bytes)
-LINES:    75
-SHA256:   32ad3af7f2cd350aaa8d9b29ba9a107e0eda945dc82f5eb62bf584269c55806f
-MODIFIED: 2026-11-04 13:51:02 (UTC)
+SIZE:     1.76 KB (1806 bytes)
+LINES:    77
+SHA256:   0ffeebaeae2da4188f2c3b1a310994fa87585721811b44de1c7250daf7a19556
+MODIFIED: 2026-12-24 12:32:50 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core.Solvers;
@@ -2448,6 +2546,7 @@ public sealed record GeneticAlgorithmOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegative(value);
             ArgumentOutOfRangeException.ThrowIfGreaterThan(value, 1.0);
             field = value;
@@ -2459,6 +2558,7 @@ public sealed record GeneticAlgorithmOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegative(value);
             ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(value, 1.0);
             field = value;
@@ -2750,10 +2850,10 @@ public sealed class NearestNeighborSolver : ITspSolver
 
 ================================================================================
 FILE:     src/TravelingSalesman.Core/Solvers/SimulatedAnnealingOptions.cs
-SIZE:     1.19 KB (1218 bytes)
-LINES:    53
-SHA256:   1a1e1cfc946525c5cc4772b064247dc520014cd6915281f7cd1d6fbbeab12615
-MODIFIED: 2026-11-04 13:50:51 (UTC)
+SIZE:     1.38 KB (1413 bytes)
+LINES:    56
+SHA256:   b0d5009aa98d872c670be0b8d1ce14f6747ce5ea3b9b5190da36c371185f3b98
+MODIFIED: 2026-12-24 12:32:50 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core.Solvers;
@@ -2765,6 +2865,7 @@ public sealed record SimulatedAnnealingOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
             field = value;
         }
@@ -2775,6 +2876,7 @@ public sealed record SimulatedAnnealingOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
             field = value;
         }
@@ -2785,6 +2887,7 @@ public sealed record SimulatedAnnealingOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
             ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(value, 1.0);
             field = value;
@@ -2813,10 +2916,10 @@ public sealed record SimulatedAnnealingOptions
 
 ================================================================================
 FILE:     src/TravelingSalesman.Core/Solvers/SimulatedAnnealingSolver.cs
-SIZE:     2.24 KB (2292 bytes)
-LINES:    64
-SHA256:   d76e9481a4433ef987cd438ffeceb4a16250342b47f323fb366544cfd4001cdc
-MODIFIED: 2026-11-04 13:50:57 (UTC)
+SIZE:     2.30 KB (2357 bytes)
+LINES:    65
+SHA256:   8fe67944b586c640b2438ff48e5dc2fbf77ce605c0afaf8bad0568d5ed0bc8d4
+MODIFIED: 2026-12-24 12:32:50 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core.Solvers;
@@ -2877,6 +2980,7 @@ public sealed class SimulatedAnnealingSolver(SimulatedAnnealingOptions? options 
                 }
             }
 
+            currentLength = TourMath.Length(current, distances);
             progress?.Report(new SolverProgress(++step, bestLength));
         }
 
@@ -3004,10 +3108,10 @@ public sealed record TwoOptOptions
 
 ================================================================================
 FILE:     src/TravelingSalesman.Core/Solvers/TwoOptSolver.cs
-SIZE:     1.93 KB (1980 bytes)
-LINES:    64
-SHA256:   bf895d9bf34c7f605dbba7c8fe7504d8db52aa2de5ec2ebb82ca26a73e6631c8
-MODIFIED: 2026-11-04 13:50:45 (UTC)
+SIZE:     1.89 KB (1937 bytes)
+LINES:    62
+SHA256:   bc6ead508da90d40fba6506dd6888a0ad684e240def2a9ff09b11e7610d51ba5
+MODIFIED: 2026-12-24 12:32:50 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core.Solvers;
@@ -3037,11 +3141,10 @@ public sealed class TwoOptSolver(TwoOptOptions? options = null) : ITspSolver
         CancellationToken cancellationToken)
     {
         var count = order.Length;
-        var length = TourMath.Length(order, distances);
 
         if (count < 4)
         {
-            progress?.Report(new SolverProgress(0, length));
+            progress?.Report(new SolverProgress(0, TourMath.Length(order, distances)));
             return;
         }
 
@@ -3059,13 +3162,12 @@ public sealed class TwoOptSolver(TwoOptOptions? options = null) : ITspSolver
                     if (delta < -TourMath.Epsilon)
                     {
                         TourMath.Reverse(order, start, end);
-                        length += delta;
                         improved = true;
                     }
                 }
             }
 
-            progress?.Report(new SolverProgress(pass, length));
+            progress?.Report(new SolverProgress(pass, TourMath.Length(order, distances)));
 
             if (!improved)
             {
@@ -3296,10 +3398,10 @@ internal static class CliRunner
 
 ================================================================================
 FILE:     tests/TravelingSalesman.Cli.Tests/CommandTests.cs
-SIZE:     5.57 KB (5702 bytes)
-LINES:    164
-SHA256:   866d01e03cbf430282af805653837bfe2e8108f7de4450fcdfa04c910a4105a9
-MODIFIED: 2026-11-04 14:17:39 (UTC)
+SIZE:     6.35 KB (6504 bytes)
+LINES:    184
+SHA256:   a11bba5aa1839a9e9face866bf86ca057ea5ee3f968c0da5a9195f164cc9cf8d
+MODIFIED: 2026-12-24 12:33:26 (UTC)
 ================================================================================
 
 using TravelingSalesman.Core.Solvers;
@@ -3346,6 +3448,15 @@ public sealed class CommandTests
         Assert.Equal("12", result.Value("Cities"));
         Assert.NotNull(result.Value("Distance"));
         Assert.StartsWith("C0 -> ", result.Value("Route"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Solve_AlgorithmKey_IsCaseInsensitive()
+    {
+        var result = await CliRunner.RunAsync("solve", "--cities", "8", "--algorithm", "Nearest-Neighbor");
+
+        Assert.Equal(ExitCodes.Success, result.ExitCode);
+        Assert.Equal(SolverCatalog.NearestNeighbor.DisplayName, result.Value("Algorithm"));
     }
 
     [Fact]
@@ -3421,12 +3532,23 @@ public sealed class CommandTests
         Assert.DoesNotContain(SolverCatalog.GeneticAlgorithm.DisplayName, result.Output, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task Benchmark_RunsRepeatedAlgorithmsOnce()
+    {
+        var result = await CliRunner.RunAsync("benchmark", "-n", "10", "-a", "two-opt", "TWO-OPT", "nearest-neighbor");
+
+        Assert.Equal(ExitCodes.Success, result.ExitCode);
+        Assert.Contains("Benchmark of 2 algorithms", result.Output, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("solve", "--cities", "1")]
     [InlineData("solve", "--cities", "5001")]
     [InlineData("solve", "--cities", "many")]
     [InlineData("solve", "--pattern", "spiral")]
     [InlineData("solve", "--pattern", "1")]
+    [InlineData("solve", "--pattern", "+0")]
+    [InlineData("solve", "--pattern", "random,grid")]
     [InlineData("solve", "--algorithm", "brute-force")]
     [InlineData("benchmark", "--algorithm", "brute-force")]
     [InlineData("unknown")]
@@ -3470,53 +3592,70 @@ public sealed class CommandTests
 
 ================================================================================
 FILE:     tests/TravelingSalesman.Cli.Tests/ExecuteTests.cs
-SIZE:     1.38 KB (1413 bytes)
-LINES:    43
-SHA256:   5f8af4abbd9377706876195710ae2a1308e7bc4b5ad6fb9882604d74bcf4b66b
-MODIFIED: 2026-11-04 13:56:55 (UTC)
+SIZE:     2.03 KB (2079 bytes)
+LINES:    60
+SHA256:   0c6a9d08f2d4708bdb697d7178a291a65531fa81b8d0f8f947cb4ed668106a17
+MODIFIED: 2026-12-24 12:33:26 (UTC)
 ================================================================================
-
-using TravelingSalesman.Cli.Rendering;
 
 namespace TravelingSalesman.Cli.Tests;
 
 public sealed class ExecuteTests
 {
     [Fact]
-    public async Task Execute_Success_ReturnsZero()
+    public async Task ExecuteAsync_Success_ReturnsZero()
     {
-        using var output = new StringWriter();
+        using var error = new StringWriter();
         var ran = false;
 
-        var exitCode = await CliApplication.Execute(new ConsoleRenderer(output), () => ran = true, TestContext.Current.CancellationToken);
+        var exitCode = await CliApplication.ExecuteAsync(error, () => ran = true, TestContext.Current.CancellationToken);
 
         Assert.True(ran);
         Assert.Equal(ExitCodes.Success, exitCode);
+        Assert.Empty(error.ToString());
     }
 
     [Fact]
-    public async Task Execute_Cancelled_ReturnsCancelledExitCode()
+    public async Task ExecuteAsync_CancelledWhileRunning_ReportsErrorAndReturnsCancelledExitCode()
     {
-        using var output = new StringWriter();
-        using var cancellation = new CancellationTokenSource();
-        await cancellation.CancelAsync();
+        using var error = new StringWriter();
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
 
-        var exitCode = await CliApplication.Execute(
-            new ConsoleRenderer(output),
-            () => cancellation.Token.ThrowIfCancellationRequested(),
+        var exitCode = await CliApplication.ExecuteAsync(
+            error,
+            () =>
+            {
+                cancellation.Cancel();
+                cancellation.Token.ThrowIfCancellationRequested();
+            },
             cancellation.Token);
 
         Assert.Equal(ExitCodes.Cancelled, exitCode);
-        Assert.Contains("Cancelled", output.ToString(), StringComparison.Ordinal);
+        Assert.Contains("Cancelled", error.ToString(), StringComparison.Ordinal);
     }
 
     [Fact]
-    public async Task Execute_OtherExceptions_Propagate()
+    public async Task ExecuteAsync_DoesNotBlockTheCaller()
     {
-        using var output = new StringWriter();
+        var cancellationToken = TestContext.Current.CancellationToken;
+        using var error = new StringWriter();
+        using var gate = new ManualResetEventSlim();
+
+        var execution = CliApplication.ExecuteAsync(error, () => gate.Wait(TimeSpan.FromSeconds(10), cancellationToken), cancellationToken);
+        var completedBeforeRelease = execution.IsCompleted;
+        gate.Set();
+
+        Assert.False(completedBeforeRelease);
+        Assert.Equal(ExitCodes.Success, await execution);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_OtherExceptions_Propagate()
+    {
+        using var error = new StringWriter();
 
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            CliApplication.Execute(new ConsoleRenderer(output), static () => throw new InvalidOperationException(), TestContext.Current.CancellationToken));
+            CliApplication.ExecuteAsync(error, static () => throw new InvalidOperationException(), TestContext.Current.CancellationToken));
     }
 }
 
@@ -3663,10 +3802,10 @@ public sealed class BenchmarkRunnerTests
 
 ================================================================================
 FILE:     tests/TravelingSalesman.Core.Tests/CityGeneratorTests.cs
-SIZE:     2.27 KB (2321 bytes)
-LINES:    70
-SHA256:   0ab7d6b8dc10d35764168645e26ee4947c1ea1793f2d571422b06e78517268e6
-MODIFIED: 2026-11-04 13:55:56 (UTC)
+SIZE:     3.24 KB (3321 bytes)
+LINES:    86
+SHA256:   18967683e071f14a9022e851f0c10633399103ea187da3a257c9ec829b299af5
+MODIFIED: 2026-12-24 12:33:26 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core.Tests;
@@ -3738,6 +3877,22 @@ public sealed class CityGeneratorTests
     [Fact]
     public void NegativeCount_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => CityGenerator.Scattered(-1));
+
+    [Fact]
+    public void NonFiniteDimensions_ThrowForTheOffendingArgument() =>
+        Assert.All(TestProblems.NonFiniteNumbers, static value =>
+        {
+            Assert.Throws<ArgumentOutOfRangeException>("width", () => CityGenerator.Scattered(3, width: value));
+            Assert.Throws<ArgumentOutOfRangeException>("height", () => CityGenerator.Scattered(3, height: value));
+            Assert.Throws<ArgumentOutOfRangeException>("radius", () => CityGenerator.Circle(3, radius: value));
+            Assert.Throws<ArgumentOutOfRangeException>("centerX", () => CityGenerator.Circle(3, centerX: value));
+            Assert.Throws<ArgumentOutOfRangeException>("centerY", () => CityGenerator.Circle(3, centerY: value));
+            Assert.Throws<ArgumentOutOfRangeException>("spacing", () => CityGenerator.Grid(2, 2, spacing: value));
+        });
+
+    [Fact]
+    public void Grid_CityCountOverflow_Throws() =>
+        Assert.Throws<OverflowException>(() => CityGenerator.Grid(65_536, 65_536));
 }
 
 
@@ -3807,10 +3962,10 @@ public sealed class CityTests
 
 ================================================================================
 FILE:     tests/TravelingSalesman.Core.Tests/DistanceMatrixTests.cs
-SIZE:     1.03 KB (1057 bytes)
-LINES:    36
-SHA256:   b5e1125bd0ebc1e0bc372f34aa081c55875a5d13a608d6ff51591e4b07c50030
-MODIFIED: 2026-11-04 13:54:30 (UTC)
+SIZE:     1.59 KB (1633 bytes)
+LINES:    50
+SHA256:   50b1ca5a8233e756e40dc9115d963132065c28f985eb30df131b54807fc83a50
+MODIFIED: 2026-12-24 12:33:26 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core.Tests;
@@ -3848,6 +4003,20 @@ public sealed class DistanceMatrixTests
 
     [Fact]
     public void Create_Null_Throws() => Assert.Throws<ArgumentNullException>(() => DistanceMatrix.Create(null!));
+
+    [Fact]
+    public void Create_NullCity_Throws()
+    {
+        var city = new City("A", 0, 0);
+
+        Assert.ThrowsAny<ArgumentException>(() => DistanceMatrix.Create([null!]));
+        Assert.ThrowsAny<ArgumentException>(() => DistanceMatrix.Create([null!, city]));
+        Assert.ThrowsAny<ArgumentException>(() => DistanceMatrix.Create([city, null!]));
+    }
+
+    [Fact]
+    public void Create_DistanceTooLargeToRepresent_Throws() =>
+        Assert.Throws<ArgumentException>("cities", () => DistanceMatrix.Create([new City("A", 1e308, 0), new City("B", -1e308, 0)]));
 }
 
 
@@ -4015,10 +4184,10 @@ public sealed class SolverCatalogTests
 
 ================================================================================
 FILE:     tests/TravelingSalesman.Core.Tests/SolverContractTests.cs
-SIZE:     4.08 KB (4177 bytes)
-LINES:    123
-SHA256:   ea6bdd55d8e234d0445a8d4f30e4855c31b27e4a0d60e9b30c23f2b1f10283fe
-MODIFIED: 2026-11-04 14:17:39 (UTC)
+SIZE:     4.34 KB (4442 bytes)
+LINES:    128
+SHA256:   98574898d81853504f68e25a2111760d9ee044a11ea5566b14dc35a7fe2c5537
+MODIFIED: 2026-12-24 12:33:26 (UTC)
 ================================================================================
 
 using TravelingSalesman.Core.Solvers;
@@ -4114,7 +4283,12 @@ public sealed class SolverContractTests
         var tour = Create(algorithm, problem).Solve(problem, progress, TestContext.Current.CancellationToken);
 
         Assert.NotEmpty(progress.Reports);
-        Assert.Equal(tour.Distance, progress.Reports[^1].BestDistance, 1e-6);
+        Assert.All(
+            progress.Reports.Zip(progress.Reports.Skip(1)),
+            pair => Assert.True(
+                pair.Second.BestDistance <= pair.First.BestDistance + 1e-9,
+                $"{algorithm}: {pair.Second} is worse than {pair.First}"));
+        Assert.Equal(tour.Distance, progress.Reports[^1].BestDistance, 1e-9);
     }
 
     [Theory]
@@ -4148,10 +4322,10 @@ public sealed class SolverContractTests
 
 ================================================================================
 FILE:     tests/TravelingSalesman.Core.Tests/SolverOptionsTests.cs
-SIZE:     2.55 KB (2608 bytes)
-LINES:    68
-SHA256:   fcdc8487b163a4f9e4d7a4602bbb4d81bdd197824f4755be4cd6113c24d5a9c9
-MODIFIED: 2026-11-04 13:55:56 (UTC)
+SIZE:     3.45 KB (3528 bytes)
+LINES:    85
+SHA256:   56ba8b246909a7004436cda4e0f4da0dc5ea0f84b526d357d8dc76c20f0be8e6
+MODIFIED: 2026-12-24 12:33:26 (UTC)
 ================================================================================
 
 using TravelingSalesman.Core.Solvers;
@@ -4196,6 +4370,23 @@ public sealed class SolverOptionsTests
             EliteFraction = elite,
             TournamentSize = tournament,
             StagnationLimit = stagnation,
+        });
+
+    [Fact]
+    public void SimulatedAnnealing_RejectsNonFiniteValues() =>
+        Assert.All(TestProblems.NonFiniteNumbers, static value =>
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SimulatedAnnealingOptions { InitialTemperature = value });
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SimulatedAnnealingOptions { FinalTemperature = value });
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SimulatedAnnealingOptions { CoolingRate = value });
+        });
+
+    [Fact]
+    public void GeneticAlgorithm_RejectsNonFiniteValues() =>
+        Assert.All(TestProblems.NonFiniteNumbers, static value =>
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new GeneticAlgorithmOptions { MutationRate = value });
+            Assert.Throws<ArgumentOutOfRangeException>(() => new GeneticAlgorithmOptions { EliteFraction = value });
         });
 
     [Theory]
@@ -4246,16 +4437,19 @@ internal sealed class SteppingTimeProvider(TimeSpan step) : TimeProvider
 
 ================================================================================
 FILE:     tests/TravelingSalesman.Core.Tests/TestProblems.cs
-SIZE:     0.68 KB (694 bytes)
-LINES:    21
-SHA256:   f374551a117ee5aca251ea060085ff5d515fad9218022e43ac8847a048d2f36c
-MODIFIED: 2026-11-04 13:54:30 (UTC)
+SIZE:     0.87 KB (888 bytes)
+LINES:    24
+SHA256:   3a62888acfd575d269a120e0e668928d73b3b8607153c32b9c570cc511044d6f
+MODIFIED: 2026-12-24 12:34:23 (UTC)
 ================================================================================
 
 namespace TravelingSalesman.Core.Tests;
 
 internal static class TestProblems
 {
+    public static IReadOnlyList<double> NonFiniteNumbers { get; } =
+        [double.CopySign(double.NaN, -1), double.CopySign(double.NaN, 1), double.PositiveInfinity, double.NegativeInfinity];
+
     public static TspProblem Square(double side = 1) => new(
     [
         new City("A", 0, 0),
@@ -5037,9 +5231,9 @@ MODIFIED: 2026-11-04 13:49:30 (UTC)
 
 
 ===============================================================================
-EXPORT COMPLETED (UTC): 2026-12-24 12:06:08
-Total Files Exported:   92
-Total Source Size:      0.13 MB (132928 bytes)
+EXPORT COMPLETED (UTC): 2026-12-24 13:00:25
+Total Files Exported:   93
+Total Source Size:      0.13 MB (141002 bytes)
 Output File:            /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
 ===============================================================================
-DUMP SHA256 (of all lines above this one): ac6e7b5750bdb9207fadca6f8780f69a59236ac148cafd5a59af7083aba32062
+DUMP SHA256 (of all lines above this one): 3ec123ee5804063c48f272dbef9af276a7f8245b56aaebb31f4c5b47bb07e378

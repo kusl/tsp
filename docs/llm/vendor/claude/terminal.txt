@@ -132,4 +132,115 @@ The given project `TravelingSalesman.Core` has no updates given the current sour
 The given project `TravelingSalesman.Cli.Tests` has no updates given the current sources.
 The given project `TravelingSalesman.Core.Tests` has no updates given the current sources.
 The given project `TravelingSalesman.Specs` has no updates given the current sources.
+kushal@fedora:~/src/dotnet/tsp$ cd ~/src/dotnet/tsp/; time bash scripts/ci.sh > docs/llm/vendor/claude/output.txt; time dotnet --info; time dotnet list package; dotnet list package --outdated;
+
+real	0m46.540s
+user	0m29.266s
+sys	0m9.531s
+.NET SDK:
+ Version:           11.0.100
+ Commit:            297acf930f
+ Workload version:  11.0.101.2
+ MSBuild version:   18.12.2-1.26529.118+297acf930
+
+Runtime Environment:
+ OS Name:     fedora
+ OS Version:  45
+ OS Platform: Linux
+ RID:         fedora.45-x64
+ Base Path:   /usr/lib64/dotnet/sdk/11.0.100
+
+.NET workloads installed:
+ [android]
+   Installation Source: SDK 11.0.100
+   Manifest Version:    37.2.65/11.0.100
+   Manifest Path:       /home/kushal/.dotnet/sdk-manifests/11.0.100/microsoft.net.sdk.android/37.2.65/WorkloadManifest.json
+   Install Type:        FileBased
+
+Configured to use workload sets when installing new manifests.
+
+Host:
+  Version:      11.0.0
+  Architecture: x64
+  Commit:       297acf930f
+
+.NET SDKs installed:
+  10.0.116 [/usr/lib64/dotnet/sdk]
+  11.0.100 [/usr/lib64/dotnet/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.16 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 11.0.0 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.16 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 11.0.0 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  Not set
+
+global.json file:
+  /home/kushal/src/dotnet/tsp/global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+
+real	0m0.025s
+user	0m0.016s
+sys	0m0.008s
+Restore complete (0.2s)
+
+Build succeeded in 0.2s
+Project 'TravelingSalesman.Cli' has the following package references
+   [net11.0]: 
+   Top-level Package                     Requested    Resolved
+   > Microsoft.DotNet.ILCompiler   (A)   [11.0.0, )   11.0.0  
+   > Microsoft.NET.ILLink.Tasks    (A)   [11.0.0, )   11.0.0  
+   > System.CommandLine                  3.0.1        3.0.1   
+
+Project 'TravelingSalesman.Core' has the following package references
+   [net11.0]: 
+   Top-level Package                    Requested    Resolved
+   > Microsoft.NET.ILLink.Tasks   (A)   [11.0.0, )   11.0.0  
+
+Project 'TravelingSalesman.Cli.Tests' has the following package references
+   [net11.0]: 
+   Top-level Package                                Requested   Resolved
+   > Microsoft.Testing.Extensions.CodeCoverage      18.12.0     18.12.0 
+   > xunit.v3                                       4.0.4       4.0.4   
+
+Project 'TravelingSalesman.Core.Tests' has the following package references
+   [net11.0]: 
+   Top-level Package                                Requested   Resolved
+   > Microsoft.Testing.Extensions.CodeCoverage      18.12.0     18.12.0 
+   > xunit.v3                                       4.0.4       4.0.4   
+
+Project 'TravelingSalesman.Specs' has the following package references
+   [net11.0]: 
+   Top-level Package                                Requested   Resolved
+   > Microsoft.Testing.Extensions.CodeCoverage      18.12.0     18.12.0 
+   > Reqnroll.xunit.v3                              3.3.4       3.3.4   
+   > xunit.v3                                       4.0.4       4.0.4   
+
+(A) : Auto-referenced package.
+
+real	0m1.447s
+user	0m1.109s
+sys	0m0.317s
+Restore complete (0.1s)
+
+Build succeeded in 0.1s
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `TravelingSalesman.Cli` has no updates given the current sources.
+The given project `TravelingSalesman.Core` has no updates given the current sources.
+The given project `TravelingSalesman.Cli.Tests` has no updates given the current sources.
+The given project `TravelingSalesman.Core.Tests` has no updates given the current sources.
+The given project `TravelingSalesman.Specs` has no updates given the current sources.
 kushal@fedora:~/src/dotnet/tsp$ 
