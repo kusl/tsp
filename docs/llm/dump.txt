@@ -1,8 +1,8 @@
 ===============================================================================
 PROJECT EXPORT
-Generated (UTC): 2026-12-06 00:10:56
+Generated (UTC): 2026-12-24 12:06:06
 Project Path:    /home/kushal/src/dotnet/tsp
-Git Commit:      19b4be94fa0e2a0b4065d5677faef6446b737b6b
+Git Commit:      49df617a6353e164af7b857a613cb1309fdd22fc
 Git Branch:      master
 Git Dirty:       yes (uncommitted changes are included below)
 .NET SDK:        11.0.100
@@ -521,8 +521,8 @@ MODIFIED: 2026-12-02 13:57:37 (UTC)
 FILE:     Directory.Packages.props
 SIZE:     0.69 KB (708 bytes)
 LINES:    16
-SHA256:   bb439296e4360fe9deff812c86ae748c919eb17ad8efe07c4bd01dd7bb9fe11c
-MODIFIED: 2026-12-06 00:07:54 (UTC)
+SHA256:   0b716091334c288ff239f8d4cbec552eb8ad709e7e438aa98d894871ee37912b
+MODIFIED: 2026-12-24 12:04:34 (UTC)
 ================================================================================
 
 <Project>
@@ -531,7 +531,7 @@ MODIFIED: 2026-12-06 00:07:54 (UTC)
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="System.CommandLine" Version="3.0.0" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
   </ItemGroup>
   <ItemGroup>
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
@@ -5037,9 +5037,9 @@ MODIFIED: 2026-11-04 13:49:30 (UTC)
 
 
 ===============================================================================
-EXPORT COMPLETED (UTC): 2026-12-06 00:10:57
+EXPORT COMPLETED (UTC): 2026-12-24 12:06:08
 Total Files Exported:   92
 Total Source Size:      0.13 MB (132928 bytes)
 Output File:            /home/kushal/src/dotnet/tsp/docs/llm/dump.txt
 ===============================================================================
-DUMP SHA256 (of all lines above this one): 945de9a3f643ba1e7a360180b9ec495c43d7cea221e7c58eb919e434e5297980
+DUMP SHA256 (of all lines above this one): ac6e7b5750bdb9207fadca6f8780f69a59236ac148cafd5a59af7083aba32062
