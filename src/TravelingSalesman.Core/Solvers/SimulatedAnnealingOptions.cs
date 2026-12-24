@@ -7,6 +7,7 @@ public sealed record SimulatedAnnealingOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
             field = value;
         }
@@ -17,6 +18,7 @@ public sealed record SimulatedAnnealingOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
             field = value;
         }
@@ -27,6 +29,7 @@ public sealed record SimulatedAnnealingOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
             ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(value, 1.0);
             field = value;

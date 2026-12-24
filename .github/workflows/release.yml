@@ -3,7 +3,15 @@ name: Release
 on:
   push:
     branches: [master]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
   workflow_dispatch:
+    inputs:
+      skip_macos:
+        description: Release without macOS binaries because no macOS runner is available
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,17 +43,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         include:
           - rid: linux-x64
             os: ubuntu-latest
           - rid: linux-arm64
             os: ubuntu-24.04-arm
-          - rid: osx-arm64
-            os: macos-latest
-          - rid: osx-x64
-            os: macos-latest
           - rid: win-x64
             os: windows-latest
     steps:
@@ -63,9 +67,31 @@ jobs:
           path: artifacts/release/tsp-*
           if-no-files-found: error
 
+  publish-macos:
+    name: Publish macOS
+    needs: verify
+    if: ${{ !inputs.skip_macos }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: bash scripts/publish.sh osx-arm64
+      - run: bash scripts/publish.sh osx-x64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tsp-osx
+          path: artifacts/release/tsp-*
+          if-no-files-found: error
+
   release:
     name: GitHub release
-    needs: publish
+    needs: [publish, publish-macos]
+    if: ${{ !cancelled() && needs.publish.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.publish-macos.result) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

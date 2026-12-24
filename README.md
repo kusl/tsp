@@ -17,7 +17,14 @@ curl -fsSL https://raw.githubusercontent.com/kusl/tsp/master/scripts/install.sh 
 kusl-tsp benchmark --cities 30 --seed 42
 ```
 
-The installer verifies the binary against the release `SHA256SUMS`, installs it to `/opt/kusl-tsp/tsp` and links it as `/usr/local/bin/kusl-tsp`. Binaries for Linux, macOS and Windows are attached to every [release](https://github.com/kusl/tsp/releases/latest).
+The installer verifies the binary against the release `SHA256SUMS`, installs it to `/opt/kusl-tsp/tsp` and links it as `/usr/local/bin/kusl-tsp`. To install without root, choose your own locations:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kusl/tsp/master/scripts/install.sh \
+    | TSP_INSTALL_DIR="$HOME/.local/share/kusl-tsp" TSP_LINK_PATH="$HOME/.local/bin/kusl-tsp" bash
+```
+
+Binaries for Linux, macOS and Windows are attached to the [releases](https://github.com/kusl/tsp/releases).
 
 Or run it in a container with Podman:
 
@@ -48,6 +55,8 @@ Running `tsp` (or the container image) without a command prints the help and exi
 | `--route` | off | Print the whole route instead of the first ten stops |
 | `--plot` | off | Draw the route as an ASCII plot |
 
+Pattern and algorithm names are case-insensitive.
+
 Example:
 
 ```text
@@ -56,15 +65,15 @@ Benchmark of 4 algorithms on 25 cities
 
 Rank  Algorithm                  Distance   vs best   Time (ms)
 ---------------------------------------------------------------
-1     Simulated Annealing          402.13    0.00 %        41.7
-2     Genetic Algorithm            402.13    0.00 %        35.2
-3     2-Opt                        419.66    4.36 %         0.3
-4     Nearest Neighbor             478.25   18.93 %         0.1
+1     Simulated Annealing          397.30    0.00 %        33.2
+2     2-Opt                        413.20    4.00 %         0.5
+3     Genetic Algorithm            414.67    4.37 %         9.9
+4     Nearest Neighbor             429.83    8.19 %         1.3
 
-Best: Simulated Annealing (402.13)
+Best: Simulated Annealing (397.30)
 ```
 
-The numbers above are illustrative; exact values depend on the seed.
+Times depend on the machine.
 
 ## Algorithms
 
@@ -104,6 +113,19 @@ time bash scripts/ci.sh
 
 The GitHub workflows only call these scripts, so a green local `ci.sh` means a green CI.
 
+## Releases
+
+Every push to `master` that changes more than documentation is built, tested and published as a GitHub release. Both macOS binaries are built on one runner.
+
+A release waits until GitHub provides a runner for every platform. If no macOS runner is available, cancel the waiting run, because releases run one at a time, and start one without macOS binaries:
+
+```bash
+gh run cancel <run-id>
+gh workflow run release.yml --field skip_macos=true
+```
+
+The same option is under **Actions > Release > Run workflow**. Running the workflow again without it on the same commit adds the macOS binaries to that release.
+
 ## Layout
 
 ```text
@@ -121,7 +143,7 @@ Design notes:
 - Solvers work on index permutations over a precomputed `DistanceMatrix`, report progress through `IProgress<SolverProgress>` and keep no state between calls.
 - `Tour` and `TspProblem` validate their input and are immutable.
 - Time is measured through `TimeProvider`, so benchmarks are testable.
-- Options are validated records using `field` accessors. Formatting uses extension members.
+- Options are validated records using `field` accessors. Formatting and argument guards use extension members.
 - The build uses `tsp.slnx`, central package management, `UseArtifactsOutput`, `TreatWarningsAsErrors` and the latest .NET 11 analyzers. `global.json` pins the .NET 11 SDK band and opts `dotnet test` into Microsoft Testing Platform.
 
 ## License

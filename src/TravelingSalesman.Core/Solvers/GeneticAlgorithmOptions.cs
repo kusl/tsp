@@ -27,6 +27,7 @@ public sealed record GeneticAlgorithmOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegative(value);
             ArgumentOutOfRangeException.ThrowIfGreaterThan(value, 1.0);
             field = value;
@@ -38,6 +39,7 @@ public sealed record GeneticAlgorithmOptions
         get;
         init
         {
+            ArgumentOutOfRangeException.ThrowIfNotFinite(value);
             ArgumentOutOfRangeException.ThrowIfNegative(value);
             ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(value, 1.0);
             field = value;

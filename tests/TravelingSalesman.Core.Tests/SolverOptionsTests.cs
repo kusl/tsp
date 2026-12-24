@@ -42,6 +42,23 @@ public sealed class SolverOptionsTests
             StagnationLimit = stagnation,
         });
 
+    [Fact]
+    public void SimulatedAnnealing_RejectsNonFiniteValues() =>
+        Assert.All(TestProblems.NonFiniteNumbers, static value =>
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SimulatedAnnealingOptions { InitialTemperature = value });
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SimulatedAnnealingOptions { FinalTemperature = value });
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SimulatedAnnealingOptions { CoolingRate = value });
+        });
+
+    [Fact]
+    public void GeneticAlgorithm_RejectsNonFiniteValues() =>
+        Assert.All(TestProblems.NonFiniteNumbers, static value =>
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new GeneticAlgorithmOptions { MutationRate = value });
+            Assert.Throws<ArgumentOutOfRangeException>(() => new GeneticAlgorithmOptions { EliteFraction = value });
+        });
+
     [Theory]
     [InlineData(1, 100)]
     [InlineData(50, 1_000)]

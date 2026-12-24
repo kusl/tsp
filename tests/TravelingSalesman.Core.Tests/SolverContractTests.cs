@@ -91,7 +91,12 @@ public sealed class SolverContractTests
         var tour = Create(algorithm, problem).Solve(problem, progress, TestContext.Current.CancellationToken);
 
         Assert.NotEmpty(progress.Reports);
-        Assert.Equal(tour.Distance, progress.Reports[^1].BestDistance, 1e-6);
+        Assert.All(
+            progress.Reports.Zip(progress.Reports.Skip(1)),
+            pair => Assert.True(
+                pair.Second.BestDistance <= pair.First.BestDistance + 1e-9,
+                $"{algorithm}: {pair.Second} is worse than {pair.First}"));
+        Assert.Equal(tour.Distance, progress.Reports[^1].BestDistance, 1e-9);
     }
 
     [Theory]

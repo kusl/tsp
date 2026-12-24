@@ -56,6 +56,7 @@ public sealed class SimulatedAnnealingSolver(SimulatedAnnealingOptions? options 
                 }
             }
 
+            currentLength = TourMath.Length(current, distances);
             progress?.Report(new SolverProgress(++step, bestLength));
         }
 

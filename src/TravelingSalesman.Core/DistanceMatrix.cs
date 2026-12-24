@@ -31,9 +31,16 @@ public sealed class DistanceMatrix
 
         for (var i = 0; i < size; i++)
         {
+            var from = cities[i] ?? throw new ArgumentException("Cities must not contain null entries.", nameof(cities));
+
             for (var j = i + 1; j < size; j++)
             {
-                var distance = cities[i].DistanceTo(cities[j]);
+                var distance = from.DistanceTo(cities[j]);
+                if (!double.IsFinite(distance))
+                {
+                    throw new ArgumentException($"The distance between '{from.Name}' and '{cities[j].Name}' is too large to represent.", nameof(cities));
+                }
+
                 values[(i * size) + j] = distance;
                 values[(j * size) + i] = distance;
             }

@@ -21,17 +21,20 @@ internal static class CliApplication
         return root;
     }
 
-    public static Task<int> Execute(ConsoleRenderer renderer, Action action, CancellationToken cancellationToken)
+    public static async Task<int> ExecuteAsync(TextWriter error, Action action, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(error);
+        ArgumentNullException.ThrowIfNull(action);
+
         try
         {
-            action();
-            return Task.FromResult(ExitCodes.Success);
+            await Task.Run(action, cancellationToken);
+            return ExitCodes.Success;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            renderer.Cancelled();
-            return Task.FromResult(ExitCodes.Cancelled);
+            error.WriteLine("Cancelled.");
+            return ExitCodes.Cancelled;
         }
     }
 }

@@ -33,4 +33,18 @@ public sealed class DistanceMatrixTests
 
     [Fact]
     public void Create_Null_Throws() => Assert.Throws<ArgumentNullException>(() => DistanceMatrix.Create(null!));
+
+    [Fact]
+    public void Create_NullCity_Throws()
+    {
+        var city = new City("A", 0, 0);
+
+        Assert.ThrowsAny<ArgumentException>(() => DistanceMatrix.Create([null!]));
+        Assert.ThrowsAny<ArgumentException>(() => DistanceMatrix.Create([null!, city]));
+        Assert.ThrowsAny<ArgumentException>(() => DistanceMatrix.Create([city, null!]));
+    }
+
+    [Fact]
+    public void Create_DistanceTooLargeToRepresent_Throws() =>
+        Assert.Throws<ArgumentException>("cities", () => DistanceMatrix.Create([new City("A", 1e308, 0), new City("B", -1e308, 0)]));
 }

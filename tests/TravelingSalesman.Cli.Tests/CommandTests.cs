@@ -45,6 +45,15 @@ public sealed class CommandTests
     }
 
     [Fact]
+    public async Task Solve_AlgorithmKey_IsCaseInsensitive()
+    {
+        var result = await CliRunner.RunAsync("solve", "--cities", "8", "--algorithm", "Nearest-Neighbor");
+
+        Assert.Equal(ExitCodes.Success, result.ExitCode);
+        Assert.Equal(SolverCatalog.NearestNeighbor.DisplayName, result.Value("Algorithm"));
+    }
+
+    [Fact]
     public async Task Solve_WithDefaults_Succeeds()
     {
         var result = await CliRunner.RunAsync("solve");
@@ -117,12 +126,23 @@ public sealed class CommandTests
         Assert.DoesNotContain(SolverCatalog.GeneticAlgorithm.DisplayName, result.Output, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task Benchmark_RunsRepeatedAlgorithmsOnce()
+    {
+        var result = await CliRunner.RunAsync("benchmark", "-n", "10", "-a", "two-opt", "TWO-OPT", "nearest-neighbor");
+
+        Assert.Equal(ExitCodes.Success, result.ExitCode);
+        Assert.Contains("Benchmark of 2 algorithms", result.Output, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("solve", "--cities", "1")]
     [InlineData("solve", "--cities", "5001")]
     [InlineData("solve", "--cities", "many")]
     [InlineData("solve", "--pattern", "spiral")]
     [InlineData("solve", "--pattern", "1")]
+    [InlineData("solve", "--pattern", "+0")]
+    [InlineData("solve", "--pattern", "random,grid")]
     [InlineData("solve", "--algorithm", "brute-force")]
     [InlineData("benchmark", "--algorithm", "brute-force")]
     [InlineData("unknown")]

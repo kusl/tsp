@@ -2,6 +2,9 @@ namespace TravelingSalesman.Core.Tests;
 
 internal static class TestProblems
 {
+    public static IReadOnlyList<double> NonFiniteNumbers { get; } =
+        [double.CopySign(double.NaN, -1), double.CopySign(double.NaN, 1), double.PositiveInfinity, double.NegativeInfinity];
+
     public static TspProblem Square(double side = 1) => new(
     [
         new City("A", 0, 0),

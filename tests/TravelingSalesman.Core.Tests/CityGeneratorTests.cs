@@ -67,4 +67,20 @@ public sealed class CityGeneratorTests
     [Fact]
     public void NegativeCount_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => CityGenerator.Scattered(-1));
+
+    [Fact]
+    public void NonFiniteDimensions_ThrowForTheOffendingArgument() =>
+        Assert.All(TestProblems.NonFiniteNumbers, static value =>
+        {
+            Assert.Throws<ArgumentOutOfRangeException>("width", () => CityGenerator.Scattered(3, width: value));
+            Assert.Throws<ArgumentOutOfRangeException>("height", () => CityGenerator.Scattered(3, height: value));
+            Assert.Throws<ArgumentOutOfRangeException>("radius", () => CityGenerator.Circle(3, radius: value));
+            Assert.Throws<ArgumentOutOfRangeException>("centerX", () => CityGenerator.Circle(3, centerX: value));
+            Assert.Throws<ArgumentOutOfRangeException>("centerY", () => CityGenerator.Circle(3, centerY: value));
+            Assert.Throws<ArgumentOutOfRangeException>("spacing", () => CityGenerator.Grid(2, 2, spacing: value));
+        });
+
+    [Fact]
+    public void Grid_CityCountOverflow_Throws() =>
+        Assert.Throws<OverflowException>(() => CityGenerator.Grid(65_536, 65_536));
 }

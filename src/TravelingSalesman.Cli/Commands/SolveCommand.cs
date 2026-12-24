@@ -18,7 +18,7 @@ internal static class SolveCommand
             Description = "Algorithm used to solve the problem.",
             DefaultValueFactory = static _ => SolverCatalog.TwoOpt.Key,
         };
-        algorithm.AcceptOnlyFromAmong([.. SolverCatalog.Keys]);
+        algorithm.AcceptOnlyFromAmong(StringComparer.OrdinalIgnoreCase, [.. SolverCatalog.Keys]);
 
         var route = new Option<bool>("--route")
         {
@@ -36,7 +36,7 @@ internal static class SolveCommand
         command.Options.Add(route);
         command.Options.Add(plot);
 
-        command.SetAction((parseResult, cancellationToken) => CliApplication.Execute(renderer, () =>
+        command.SetAction((parseResult, cancellationToken) => CliApplication.ExecuteAsync(parseResult.InvocationConfiguration.Error, () =>
         {
             var problem = problemOptions.CreateProblem(parseResult);
             var descriptor = SolverCatalog.Find(parseResult.GetValue(algorithm) ?? SolverCatalog.TwoOpt.Key);

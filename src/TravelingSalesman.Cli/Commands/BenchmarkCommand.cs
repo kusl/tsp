@@ -20,19 +20,19 @@ internal static class BenchmarkCommand
             AllowMultipleArgumentsPerToken = true,
             DefaultValueFactory = static _ => [.. SolverCatalog.Keys],
         };
-        algorithms.AcceptOnlyFromAmong([.. SolverCatalog.Keys]);
+        algorithms.AcceptOnlyFromAmong(StringComparer.OrdinalIgnoreCase, [.. SolverCatalog.Keys]);
 
         var command = new Command("benchmark", "Generate a problem and compare algorithms on it.");
         problemOptions.AddTo(command);
         command.Options.Add(algorithms);
 
-        command.SetAction((parseResult, cancellationToken) => CliApplication.Execute(renderer, () =>
+        command.SetAction((parseResult, cancellationToken) => CliApplication.ExecuteAsync(parseResult.InvocationConfiguration.Error, () =>
         {
             var problem = problemOptions.CreateProblem(parseResult);
             var seed = parseResult.GetValue(problemOptions.Seed);
             var keys = parseResult.GetValue(algorithms) is { Length: > 0 } selected ? selected : [.. SolverCatalog.Keys];
             var solvers = keys
-                .Distinct(StringComparer.Ordinal)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
                 .Select(key => SolverCatalog.Find(key).Create(problem.Count, seed));
 
             var results = new BenchmarkRunner(timeProvider).Run(problem, solvers, cancellationToken);

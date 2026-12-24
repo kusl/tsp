@@ -23,19 +23,14 @@ internal sealed class ProblemOptions
             }
         });
 
-        Pattern.Validators.Add(static result =>
-        {
-            if (SingleToken(result) is { } token
-                && (!Enum.TryParse<CityPattern>(token, ignoreCase: true, out var pattern) || !Enum.IsDefined(pattern) || char.IsAsciiDigit(token[0])))
-            {
-                result.AddError($"--pattern must be one of: {string.Join(", ", Enum.GetNames<CityPattern>()).ToLowerInvariant()}.");
-            }
-        });
+        Pattern.AcceptOnlyFromAmong(
+            StringComparer.OrdinalIgnoreCase,
+            [.. Enum.GetNames<CityPattern>().Select(static name => name.ToLowerInvariant())]);
     }
 
     public Option<int> Cities { get; } = new("--cities", "-n")
     {
-        Description = "Number of cities to generate.",
+        Description = $"Number of cities to generate, {MinimumCities} to {MaximumCities}.",
         DefaultValueFactory = static _ => DefaultCities,
     };
 

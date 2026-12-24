@@ -25,11 +25,10 @@ public sealed class TwoOptSolver(TwoOptOptions? options = null) : ITspSolver
         CancellationToken cancellationToken)
     {
         var count = order.Length;
-        var length = TourMath.Length(order, distances);
 
         if (count < 4)
         {
-            progress?.Report(new SolverProgress(0, length));
+            progress?.Report(new SolverProgress(0, TourMath.Length(order, distances)));
             return;
         }
 
@@ -47,13 +46,12 @@ public sealed class TwoOptSolver(TwoOptOptions? options = null) : ITspSolver
                     if (delta < -TourMath.Epsilon)
                     {
                         TourMath.Reverse(order, start, end);
-                        length += delta;
                         improved = true;
                     }
                 }
             }
 
-            progress?.Report(new SolverProgress(pass, length));
+            progress?.Report(new SolverProgress(pass, TourMath.Length(order, distances)));
 
             if (!improved)
             {

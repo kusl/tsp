@@ -15,6 +15,8 @@ public static class CityGenerator
     public static IReadOnlyList<City> Scattered(int count, int? seed = null, double width = DefaultSize, double height = DefaultSize)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(width);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(height);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
 
@@ -31,6 +33,9 @@ public static class CityGenerator
     public static IReadOnlyList<City> Circle(int count, double radius = DefaultSize / 2, double centerX = DefaultSize / 2, double centerY = DefaultSize / 2)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(radius);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(centerX);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(centerY);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(radius);
 
         var cities = new City[count];
@@ -55,9 +60,10 @@ public static class CityGenerator
     {
         ArgumentOutOfRangeException.ThrowIfNegative(rows);
         ArgumentOutOfRangeException.ThrowIfNegative(columns);
+        ArgumentOutOfRangeException.ThrowIfNotFinite(spacing);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(spacing);
 
-        var cities = new City[rows * columns];
+        var cities = new City[checked(rows * columns)];
         for (var row = 0; row < rows; row++)
         {
             for (var column = 0; column < columns; column++)

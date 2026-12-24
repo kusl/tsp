@@ -70,7 +70,5 @@ internal sealed class ConsoleRenderer(TextWriter output)
         }
     }
 
-    public void Cancelled() => _output.WriteLine("Cancelled.");
-
     private void Line(FormattableString text) => _output.WriteLine(text.ToString(CultureInfo.InvariantCulture));
 }
